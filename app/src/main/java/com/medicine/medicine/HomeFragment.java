@@ -7,6 +7,7 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -71,8 +72,15 @@ public class HomeFragment extends Fragment {
             textView.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
             textView.setPadding(dpToPx(16), 0, dpToPx(16), 0);
 
+            ImageView edit = new ImageView(context);
+            edit.setImageResource(R.drawable.edit);
+
+            ImageView remove = new ImageView(context);
+            remove.setImageResource(R.drawable.delete);
 
             cardView.addView(textView);
+            cardView.addView(edit);
+            cardView.addView(remove);
 
 
             myLinearLayout.addView(cardView);
