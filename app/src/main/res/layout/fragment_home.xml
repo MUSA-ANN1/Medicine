@@ -22,7 +22,7 @@
             android:layout_height="150dp"
             android:src="@drawable/tegelek"
             android:rotation="180"
-            app:tint="@color/main_blue" />
+            android:tint="@color/main_blue" />
 
         <LinearLayout
             android:layout_margin="15dp"
@@ -243,7 +243,7 @@
             android:layout_height="79dp"
             android:layout_gravity="bottom"
             android:fontFamily="@font/framd"
-            android:gravity="center"
+            android:gravity="left|center"
             android:text="Salam Dr. Maksat!"
             android:textColor="@color/text"
             android:textSize="25dp" />
