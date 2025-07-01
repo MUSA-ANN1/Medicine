@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="back_blue">#CED5E1</color>
+    <color name="main_blue">#00638D</color>
+    <color name="back_fragment">#DADDE2</color>
+    <color name="text_grey">#9B9B9B</color>
+    <color name="text">#F0F2F5</color>
+    <color name="text_blue">#00638A</color>
+    <color name="card_blue">#E2E8EF</color>
+    <color name="nav_c">#FEFEFE</color>
+    <color name="box_fragment">#E7EAEE</color>
+</resources>

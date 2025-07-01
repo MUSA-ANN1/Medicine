@@ -1,0 +1,29 @@
+<!-- res/values/themes.xml -->
+<!--<resources xmlns:tools="http://schemas.android.com/tools">
+    &lt;!&ndash; Base application theme. &ndash;&gt;
+    <style name="Base.Theme.Medicine" parent="Theme.Material3.DayNight.NoActionBar">
+        &lt;!&ndash; Customize your light theme here. &ndash;&gt;
+        &lt;!&ndash; <item name="colorPrimary">@color/my_light_primary</item> &ndash;&gt;
+
+        &lt;!&ndash; Set the navigation bar color &ndash;&gt;
+        <item name="android:navigationBarColor">@color/main_blue</item>
+    </style>
+
+    <style name="Base.Theme.Demo" parent="Theme.Material3.DayNight.NoActionBar"/>
+
+    <style name="Theme.Medicine" parent="Base.Theme.Medicine" />
+</resources>-->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Medicine" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+
+        <item name="colorPrimary">@color/card_blue</item>
+        <item name="colorPrimaryDark">@color/main_blue</item>
+        <item name="colorAccent">@color/back_blue</item>
+    </style>
+
+    <style name="Theme.Medicine" parent="Base.Theme.Medicine" />
+
+</resources>

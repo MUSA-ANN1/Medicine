@@ -1,0 +1,32 @@
+<!-- res/values-night/themes.xml -->
+<!--
+<resources xmlns:tools="http://schemas.android.com/tools">
+    &lt;!&ndash; Base application theme. &ndash;&gt;
+    <style name="Base.Theme.Medicine" parent="Theme.Material3.DayNight.NoActionBar">
+        &lt;!&ndash; Customize your dark theme here. &ndash;&gt;
+        &lt;!&ndash; <item name="colorPrimary">@color/my_dark_primary</item> &ndash;&gt;
+
+        &lt;!&ndash; Set the navigation bar color &ndash;&gt;
+        <item name="android:navigationBarColor">@color/main_blue</item>
+    </style>
+    &lt;!&ndash; If Theme.Medicine is not already defined here for dark mode specifics,
+         you might not need it if it just inherits from Base.Theme.Medicine.
+         However, if you had it before for other dark theme customizations, keep it.
+         For this specific request, Base.Theme.Medicine is where the change is made. &ndash;&gt;
+    &lt;!&ndash; <style name="Theme.Medicine" parent="Base.Theme.Medicine" /> &ndash;&gt;
+
+    <style name="Base.Theme.Demo" parent="Theme.Material3.DayNight.NoActionBar"/>
+</resources>-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Medicine" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+
+        <item name="colorPrimary">@color/card_blue</item>
+        <item name="colorPrimaryDark">@color/main_blue</item>
+        <item name="colorAccent">@color/back_blue</item>
+    </style>
+
+    <style name="Theme.Medicine" parent="Base.Theme.Medicine" />
+
+</resources>
