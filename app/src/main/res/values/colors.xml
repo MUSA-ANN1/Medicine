@@ -11,4 +11,5 @@
     <color name="card_blue">#E2E8EF</color>
     <color name="nav_c">#FEFEFE</color>
     <color name="box_fragment">#E7EAEE</color>
+    <color name="border_red">#FFFFFF</color>
 </resources>
