@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <stroke
+        android:width="2dp"
+        android:color="@color/main_blue" />
+
+    <!-- Make the fill fully transparent -->
+    <solid android:color="@android:color/transparent" />
+
+    <!-- Crucial for the drawable to have a size if the CheckBox is wrap_content for its button part -->
+    <size
+        android:width="18dp"
+        android:height="18dp" />
+</shape>
