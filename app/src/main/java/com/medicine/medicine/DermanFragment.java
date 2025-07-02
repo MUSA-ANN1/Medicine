@@ -1,5 +1,6 @@
 package com.medicine.medicine;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +14,10 @@ public class DermanFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_derman, container, false);
+        View view = inflater.inflate(R.layout.fragment_add, container, false);
+
+
+
+        return view;
     }
 }

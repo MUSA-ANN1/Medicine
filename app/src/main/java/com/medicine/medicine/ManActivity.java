@@ -2,12 +2,22 @@ package com.medicine.medicine;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.view.View;
+
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
+
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class ManActivity extends AppCompatActivity {
+    public static Fragment homeFragment = new HomeFragment();
+    public static Fragment addFragment = new AddFragment();
+    public static Fragment bookFragment = new BookFragment();
+    public static Fragment profileFragment = new ProfileFragment();
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -15,11 +25,6 @@ public class ManActivity extends AppCompatActivity {
         setContentView(R.layout.activity_man);
 
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
-
-        Fragment homeFragment = new HomeFragment();
-        Fragment addFragment = new AddFragment();
-        Fragment bookFragment = new BookFragment();
-        Fragment profileFragment = new ProfileFragment();
 
         setCurrentFragment(homeFragment);
 
@@ -33,7 +38,7 @@ public class ManActivity extends AppCompatActivity {
         });
     }
 
-    private void setCurrentFragment(Fragment fragment) {
+    public void setCurrentFragment(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.flFragment, fragment)
