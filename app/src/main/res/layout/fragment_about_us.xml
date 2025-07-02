@@ -30,6 +30,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:layout_marginTop="40dp"
                 android:fontFamily="@font/framd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -64,7 +65,7 @@
             android:layout_gravity="bottom|left"
             android:fontFamily="@font/framd"
             android:gravity="left|center"
-            android:text="Hassa barada maglumat"
+            android:text="Programma barada"
             android:textColor="@color/text"
             android:textSize="25dp" />
 
