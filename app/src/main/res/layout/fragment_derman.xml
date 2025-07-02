@@ -206,6 +206,7 @@
             </androidx.cardview.widget.CardView>
 
             <com.google.android.material.button.MaterialButton
+                android:fontFamily="@font/framd"
                 android:id="@+id/button"
                 android:layout_width="220dp"
                 android:layout_height="wrap_content"

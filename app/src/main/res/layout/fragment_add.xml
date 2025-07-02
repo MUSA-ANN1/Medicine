@@ -289,6 +289,7 @@
                             android:button="@drawable/tegelek_f_g" />
 
                         <TextView
+                            android:fontFamily="@font/framd"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:text="Erkek"
@@ -327,6 +328,7 @@
                             android:button="@drawable/tegelek_f_g" />
 
                         <TextView
+                            android:fontFamily="@font/framd"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:text="Aýal"
