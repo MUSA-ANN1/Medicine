@@ -1,4 +1,21 @@
 <resources>
     <string name="app_name">medicine</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="about_us">Biz barada  An APK (Android Package Kit)
+is the standard file format used for
+distributing and installing applications on t
+he Android operating system. Think of it
+like a .exe file on Windows or a .dmg file
+on macOS – it\'s a single package containing
+everything an app needs to run.\
+\
+Here's a breakdown of what an APK is, how
+it works, and what's inside:\
+\
+Programma döredijisi: Annagulyýew Musa
+Dizaýner: Annagulyýewa Suraý
+Database: Mämmetgeldiýew Ysmaýyl
+Company: TrioWeb\
+\
+\
+Sag bolun!</string>
 </resources>

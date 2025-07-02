@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".About_usFragment">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@color/back_fragment" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="150dp"
+            android:src="@drawable/tegelek"
+            android:rotation="180"
+            app:tint="@color/main_blue" />
+
+        <LinearLayout
+            android:layout_margin="15dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:fontFamily="@font/framd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/about_us"
+                android:textColor="@color/main_blue"
+                android:textSize="18dp"
+                android:gravity="bottom|left"
+                android:paddingStart="18dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"/>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:paddingStart="25dp"
+            android:layout_weight="1"
+            android:id="@+id/textView6"
+            android:paddingBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="79dp"
+            android:layout_gravity="bottom|left"
+            android:fontFamily="@font/framd"
+            android:gravity="left|center"
+            android:text="Hassa barada maglumat"
+            android:textColor="@color/text"
+            android:textSize="25dp" />
+
+    </LinearLayout>
+
+</FrameLayout>
