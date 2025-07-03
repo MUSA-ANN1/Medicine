@@ -44,13 +44,10 @@ public class HomeFragment extends Fragment {
         myLinearLayout.removeAllViews();
         Context context = getContext();
 
-        // Load the font once outside the loop for efficiency
         Typeface framdTypeface = null;
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            // For API 26+
             framdTypeface = getResources().getFont(R.font.framd);
         } else {
-            // For older APIs
             framdTypeface = ResourcesCompat.getFont(context, R.font.framd);
         }
 
