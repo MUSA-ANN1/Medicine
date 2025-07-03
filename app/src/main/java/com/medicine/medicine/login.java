@@ -15,6 +15,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Objects;
+
 public class login extends AppCompatActivity {
     public static String kar = "";
     public static int goz_ucn = 0;
@@ -70,7 +72,19 @@ public class login extends AppCompatActivity {
     }
 
     public void acyl(View v) {
+        if (Objects.equals(kar, "l")) {
+            lukman();
+        } else if (Objects.equals(kar, "d")) {
+            derman();
+        }
+    }
+
+    public void lukman() {
         startActivity(new Intent(login.this, ManActivity.class));
+    }
+
+    public void derman() {
+        /*startActivity(new Intent(login.this, ManActivity.class));*/
     }
 
     public void goz(View v) {
