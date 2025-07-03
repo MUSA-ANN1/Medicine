@@ -11,6 +11,8 @@ import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.button.MaterialButton;
+
 public class AddFragment extends Fragment {
 
     @Nullable
@@ -75,6 +77,15 @@ public class AddFragment extends Fragment {
                     checkBoxe.setChecked(!checkBoxe.isChecked());
                 }
             }
+        });
+
+        MaterialButton button = view.findViewById(R.id.button_d);
+        button.setOnClickListener(v -> {
+            requireActivity().getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.flFragment, new DermanFragment())
+                    .addToBackStack(null)
+                    .commit();
         });
 
         return view;
