@@ -19,14 +19,27 @@ public class ProfileFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.fragment_profile, container, false);
 
-        LinearLayout l = v.findViewById(R.id.about_us);
+        LinearLayout l_about = v.findViewById(R.id.about_us);
 
-        l.setOnClickListener(new View.OnClickListener() {
+        l_about.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 requireActivity().getSupportFragmentManager()
                         .beginTransaction()
                         .replace(R.id.flFragment, new About_usFragment())
+                        .addToBackStack(null)
+                        .commit();
+            }
+        });
+
+        LinearLayout l_history = v.findViewById(R.id.history);
+
+        l_history.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.flFragment, new HistoryFragment())
                         .addToBackStack(null)
                         .commit();
             }

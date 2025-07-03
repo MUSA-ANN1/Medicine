@@ -20,11 +20,7 @@ import androidx.fragment.app.Fragment;
 public class HomeFragment extends Fragment {
     private View rootView;
     LinearLayout myLinearLayout = null;
-    String[] client = {"Maksat Maksatow", "Aman Amanow", "John Wick", "TheRock Rocklyyew", "John Nick", "Kel Kelbabayew"};
-
-    int icon1ResourceId = R.drawable.ic_launcher_foreground; // Replace with your actual icon
-    int icon2ResourceId = R.drawable.ic_launcher_foreground; // Replace with your actual icon
-
+    public static String[] client = {"Maksat Maksatow", "Aman Amanow", "John Wick", "TheRock Rocklyyew", "John Nick", "Kel Kelbabayew", "Magtymguly Pyragy", "Elon Musk", "John Cena"};
 
     @Nullable
     @Override
