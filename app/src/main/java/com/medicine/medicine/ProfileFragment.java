@@ -34,13 +34,4 @@ public class ProfileFragment extends Fragment {
 
         return v;
     }
-
-    public void about(View v) {
-        requireActivity().getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.flFragment, new DermanFragment())
-                .addToBackStack(null)
-                .commit();
-
-    }
 }

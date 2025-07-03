@@ -24,10 +24,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    public static void lukman() {
-
-    }
-
     public void lukman(View view) {
         login.kar = "l";
 
@@ -41,6 +37,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void kitap(View view) {
-        /*startActivity(new Intent(MainActivity.this, kitap.class));*/
+        startActivity(new Intent(MainActivity.this, Kitap.class));
     }
 }
