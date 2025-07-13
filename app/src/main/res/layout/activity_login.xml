@@ -52,7 +52,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.236" />
 
-    <TextView
+    <!--<TextView
         android:id="@+id/textView4"
         android:layout_width="330dp"
         android:layout_height="41dp"
@@ -68,9 +68,9 @@
         app:layout_constraintHorizontal_bias="0.493"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.352" />
+        app:layout_constraintVertical_bias="0.352" />-->
 
-    <androidx.cardview.widget.CardView
+    <!--<androidx.cardview.widget.CardView
         android:layout_width="336dp"
         android:layout_height="54dp"
         android:backgroundTint="@color/card_blue"
@@ -80,48 +80,87 @@
         app:layout_constraintHorizontal_bias="0.493"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.41">
+        app:layout_constraintVertical_bias="0.41">-->
 
-        <LinearLayout
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/TextInputLayout2"
+        app:startIconDrawable="@drawable/email_logo_x"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="336dp"
+        android:layout_height="60dp"
+        android:backgroundTint="@color/black"
+        android:hint="Email"
+        android:textColorHint="@color/text_grey"
+        app:boxBackgroundColor="@color/card_blue"
+        app:boxCornerRadiusBottomEnd="15dp"
+        app:boxCornerRadiusBottomStart="15dp"
+        app:boxCornerRadiusTopEnd="15dp"
+        app:boxCornerRadiusTopStart="15dp"
+        app:boxStrokeColor="@color/main_blue"
+        app:counterTextColor="@color/main_blue"
+        app:helperTextTextColor="@color/main_blue"
+        app:hintTextColor="@color/main_blue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.41"
+        app:placeholderTextColor="@color/main_blue"
+        app:prefixTextColor="@color/main_blue"
+        app:startIconTint="@color/text_grey"
+        app:suffixTextColor="@color/main_blue">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:fontFamily="@font/framd"
+            android:paddingStart="48dp"
+            android:id="@+id/emailEditText"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="horizontal">
+            android:inputType="textEmailAddress"
+            android:textColor="@color/main_blue" />
+    </com.google.android.material.textfield.TextInputLayout>
 
-            <ImageView
-                android:id="@+id/imageView3"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:layout_gravity="center"
-                android:layout_margin="15dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.261"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_bias="0.816"
-                android:src="@drawable/email_logo" />
+    <!--<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
 
-            <EditText
-                android:id="@+id/editTextTextEmailAddress"
-                android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_gravity="center"
-                android:background="@null"
-                android:ems="10"
-                android:gravity="center|left"
-                android:hint="email@gmail.com"
-                android:inputType="textEmailAddress"
-                android:textColor="@color/black"
-                android:textColorHint="@color/text_grey"
-                android:textSize="15dp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+        <ImageView
+            android:id="@+id/imageView3"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_gravity="center"
+            android:layout_margin="15dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.261"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.816"
+            android:src="@drawable/email_logo" />
 
-    <androidx.cardview.widget.CardView
+        <EditText
+            android:id="@+id/editTextTextEmailAddress"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_gravity="center"
+            android:background="@null"
+            android:ems="10"
+            android:gravity="center|left"
+            android:hint="email@gmail.com"
+            android:inputType="textEmailAddress"
+            android:textColor="@color/black"
+            android:textColorHint="@color/text_grey"
+            android:textSize="15dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>-->
+
+    <!--    <androidx.cardview.widget.CardView
         android:layout_width="336dp"
         android:layout_height="54dp"
         android:backgroundTint="@color/card_blue"
@@ -149,13 +188,13 @@
                     android:layout_height="35dp"
                     android:layout_gravity="center"
                     android:layout_margin="15dp"
+                    android:src="@drawable/lock"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.261"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.816"
-                    android:src="@drawable/lock" />
+                    app:layout_constraintVertical_bias="0.816" />
 
                 <EditText
                     android:id="@+id/editTextTextPassword"
@@ -177,12 +216,12 @@
             </LinearLayout>
 
             <ImageView
-                android:onClick="goz"
                 android:id="@+id/imageView5"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
                 android:layout_gravity="center|right"
                 android:layout_margin="5dp"
+                android:onClick="goz"
                 android:src="@drawable/goz_y" />
 
         </LinearLayout>
@@ -204,7 +243,48 @@
         app:layout_constraintHorizontal_bias="0.493"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.47" />
+        app:layout_constraintVertical_bias="0.47" />-->
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/TextInputLayout"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="336dp"
+        android:layout_height="60dp"
+        android:backgroundTint="@color/black"
+        android:hint="Parol"
+        android:textColorHint="@color/text_grey"
+        app:boxBackgroundColor="@color/card_blue"
+        app:boxCornerRadiusBottomEnd="15dp"
+        app:boxCornerRadiusBottomStart="15dp"
+        app:boxCornerRadiusTopEnd="15dp"
+        app:boxCornerRadiusTopStart="15dp"
+        app:boxStrokeColor="@color/main_blue"
+        app:counterTextColor="@color/main_blue"
+        app:helperTextTextColor="@color/main_blue"
+        app:hintTextColor="@color/main_blue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.499"
+        app:placeholderTextColor="@color/main_blue"
+        app:prefixTextColor="@color/main_blue"
+        app:startIconDrawable="@drawable/lock_x"
+        app:startIconTint="@color/text_grey"
+        app:suffixTextColor="@color/main_blue"
+        app:endIconDrawable="@drawable/goz_a_x"
+        app:endIconTint="@color/text_grey">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/passEditText"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fontFamily="@font/framd"
+            android:inputType="textPassword"
+            android:paddingStart="48dp"
+            android:textColor="@color/main_blue" />
+    </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/checkBox"
@@ -227,8 +307,8 @@
         android:id="@+id/button"
         android:layout_width="336dp"
         android:layout_height="wrap_content"
-        android:text="Tassyklamak"
         android:onClick="acyl"
+        android:text="Tassyklamak"
         android:textColor="@color/white"
         android:textSize="25dp"
         app:backgroundTint="@color/main_blue"
@@ -239,5 +319,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.688" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
