@@ -30,15 +30,5 @@
         <!-- Or Theme.AppCompat.Light, etc. -->
     </style>
 
-    <style name="MyTinyOvalCheckBox">
-        <!-- Remove parent if it causes issues, but good to start with a base -->
-        <!-- <item name="android:background">@android:color/holo_purple</item> --> <!-- For debugging bounds -->
-        <item name="android:button">@drawable/tegelek_f_g</item>
-        <item name="android:buttonTint">@null</item> <!-- Crucial to prevent theme tinting -->
-        <!-- The following are important to allow your small drawable to dictate the button size -->
-        <item name="android:padding">0dp</item>
-        <item name="android:minWidth">0dp</item>
-        <item name="android:minHeight">0dp</item>
-    </style>
 
 </resources>
