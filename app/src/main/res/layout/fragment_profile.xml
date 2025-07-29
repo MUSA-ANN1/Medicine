@@ -328,18 +328,6 @@
 
             </androidx.cardview.widget.CardView>
 
-            <com.google.android.material.button.MaterialButton
-                app:cornerRadius="12dp"
-                app:iconTint="@color/box_fragment"
-                app:rippleColor="@color/box_fragment"
-                app:strokeColor="@color/main_blue"
-                app:strokeWidth="1dp"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:layout_margin="7dp"
-                android:layout_weight="1"
-                android:backgroundTint="@color/box_fragment" />
-
         </LinearLayout>
 
 

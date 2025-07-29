@@ -1,6 +1,8 @@
 package com.medicine.medicine;
 
 import android.os.Bundle;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -10,13 +12,14 @@ public class ManActivity extends AppCompatActivity {
     public static Fragment addFragment = new AddFragment();
     public static Fragment bookFragment = new BookFragment();
     public static Fragment profileFragment = new ProfileFragment();
+    public static BottomNavigationView bottomNavigationView = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_man);
 
-        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        bottomNavigationView = findViewById(R.id.bottomNavigationView);
         setCurrentFragment(homeFragment);
 
         bottomNavigationView.setOnNavigationItemSelectedListener(item -> {

@@ -3,10 +3,13 @@ package com.medicine.medicine;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -18,9 +21,13 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class HistoryFragment extends Fragment {
     private View rootView;
     LinearLayout myLinearLayout = null;
+    public static TextView beyleki = null;
     String[] client = HomeFragment.client;
 
     @Nullable
@@ -28,16 +35,48 @@ public class HistoryFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         rootView = inflater.inflate(R.layout.fragment_history, container, false);
         myLinearLayout = rootView.findViewById(R.id.myLinearLayout);
+        EditText e = rootView.findViewById(R.id.editText);
+
+        beyleki = rootView.findViewById(R.id.onkimagtxt);
+
+        e.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (String.valueOf(e.getText()).isEmpty() || String.valueOf(e.getText()) == null) {
+                    populateClientList(client);
+                    beyleki.setVisibility(View.VISIBLE);
+                } else {
+                    String e_t = s.toString();
+                    String[] client_a = findMatchingClients(e_t, client);
+                    if (client_a.length == 0 && !e_t.isEmpty()) {
+                        beyleki.setVisibility(View.INVISIBLE);
+                        populateClientList(client_a);
+                    } else {
+                        beyleki.setVisibility(View.VISIBLE);
+                        populateClientList(client_a);
+                    }
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
         return rootView;
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        populateClientList();
+        populateClientList(client);
     }
 
-    public void populateClientList() {
+    public void populateClientList(String[] client) {
         if (myLinearLayout == null || getContext() == null) {
             return;
         }
@@ -85,7 +124,7 @@ public class HistoryFragment extends Fragment {
             textView.setTextColor(ContextCompat.getColor(context, R.color.main_blue));
 
             if (framdTypeface != null) {
-                textView.setTypeface(framdTypeface, Typeface.BOLD);
+                textView.setTypeface(framdTypeface, Typeface.BOLD); // Apply custom font AND bold
             } else {
                 textView.setTypeface(null, Typeface.BOLD);
             }
@@ -135,5 +174,39 @@ public class HistoryFragment extends Fragment {
         }
         float density = getContext().getResources().getDisplayMetrics().density;
         return Math.round((float) dp * density);
+    }
+
+
+    public static String[] findMatchingClients(String e, String[] client) {
+        if (e == null || e.isEmpty()) {
+            return new String[0];
+        }
+
+        List<String> answer = new ArrayList<>();
+
+        for (String ady : client) {
+            if (ady == null || ady.isEmpty()) {
+                continue;
+            }
+
+            String e_l = e.toLowerCase();
+            String ady_l = ady.toLowerCase();
+
+
+
+            int s = 0;
+
+            for (int i = 0; i < e.length(); i++) {
+                if (i < ady_l.length()) {
+                    if (e_l.charAt(i) == ady_l.charAt(i)) s++;
+                }
+            }
+
+            if (s == e.length()) {
+                answer.add(ady);
+            }
+        }
+
+        return answer.toArray(new String[0]);
     }
 }

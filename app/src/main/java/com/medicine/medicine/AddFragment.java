@@ -1,10 +1,13 @@
 package com.medicine.medicine;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,9 +15,11 @@ import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.textfield.TextInputEditText;
 
 public class AddFragment extends Fragment {
 
+    @SuppressLint({"MissingInflatedId", "LocalSuppress"})
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -25,6 +30,11 @@ public class AddFragment extends Fragment {
         CardView cardViewe = view.findViewById(R.id.cardView_E);
         CheckBox checkBoxe = view.findViewById(R.id.checkBox_E);
 
+        TextInputEditText ady = view.findViewById(R.id.ady);
+        TextInputEditText familiya = view.findViewById(R.id.familiya);
+        TextInputEditText ata_ady = view.findViewById(R.id.ata_ady);
+        TextInputEditText doglan = view.findViewById(R.id.doglan);
+        TextInputEditText yer = view.findViewById(R.id.yer);
 
 
         cardViewa.setOnClickListener(new View.OnClickListener() {
@@ -81,11 +91,36 @@ public class AddFragment extends Fragment {
 
         MaterialButton button = view.findViewById(R.id.button_d);
         button.setOnClickListener(v -> {
-            requireActivity().getSupportFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.flFragment, new DermanFragment())
-                    .addToBackStack(null)
-                    .commit();
+            String afa = ady.getText().toString()+" "
+                    +familiya.getText().toString()+" "
+                    +ata_ady.getText().toString();
+            String[] ws = yer.getText().toString().split("\\s+");
+            String welayat = ws[0];
+            String saher = ws[1];
+            String dog = doglan.getText().toString();
+            String err = "Maglumatlary dolduryň!";
+
+            if (yer.getText() == null) {
+                Toast.makeText(getContext(), err, Toast.LENGTH_SHORT).show();
+            } else {
+                DermanFragment.ady = afa;
+                DermanFragment.doglan = dog;
+                DermanFragment.welayat = welayat;
+                DermanFragment.saher = saher;
+
+                if (checkBoxa.isChecked()) {
+                    DermanFragment.jyns = "A";
+                } else if (checkBoxe.isChecked()) {
+                    DermanFragment.jyns = "E";
+                }
+
+                requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.flFragment, new DermanFragment())
+                        .addToBackStack(null)
+                        .commit();
+            }
+
         });
 
         return view;

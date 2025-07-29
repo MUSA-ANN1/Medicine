@@ -105,7 +105,7 @@
 
                     <EditText
                         android:layout_weight="1"
-                        android:id="@+id/editText4"
+                        android:id="@+id/counter"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_gravity="center"
@@ -123,7 +123,7 @@
                         android:layout_margin="5dp"
                         android:padding="0dp"
                         android:fontFamily="@font/framd"
-                        android:id="@+id/plus"
+                        android:id="@+id/plus_b"
                         android:layout_width="25dp"
                         android:layout_height="32dp"
                         android:text="+"
@@ -138,12 +138,12 @@
                         android:layout_margin="5dp"
                         android:padding="0dp"
                         android:fontFamily="@font/framd"
-                        android:id="@+id/minus"
+                        android:id="@+id/minus_m"
                         android:layout_width="25dp"
                         android:layout_height="32dp"
-                        android:text="-"
+                        android:text="--"
                         android:textColor="@color/white"
-                        android:textSize="21dp"
+                        android:textSize="18dp"
                         android:gravity="top|center"
                         android:backgroundTint="@color/main_blue"
                         app:cornerRadius="50dp"
@@ -217,7 +217,7 @@
                 android:fontFamily="@font/framd"
                 android:layout_width="match_parent"
                 android:layout_height="25dp"
-                android:text="Ýaşaýan ýeri"
+                android:text="Kody"
                 android:textColor="@color/main_blue"
                 android:textSize="18dp"
                 android:gravity="bottom|left"
@@ -238,19 +238,17 @@
                     android:layout_height="match_parent"
                     android:orientation="horizontal">
 
-                    <EditText
+                    <TextView
                         android:id="@+id/editText6"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_gravity="center"
                         android:layout_marginStart="7dp"
                         android:background="@null"
-                        android:ems="10"
-                        android:hint="Welaýat Şäher"
-                        android:textColorHint="@color/text_grey"
                         android:fontFamily="@font/framd"
                         android:gravity="center|left"
                         android:inputType="text"
+                        android:text=""
                         android:textColor="@color/main_blue"
                         android:textSize="20dp" />
 

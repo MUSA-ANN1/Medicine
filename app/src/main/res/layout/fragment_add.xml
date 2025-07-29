@@ -101,7 +101,9 @@
                 app:suffixTextColor="@color/main_blue">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/ady"
                     android:fontFamily="@font/framd"
+                    android:textStyle="bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:inputType="textEmailAddress"
@@ -180,7 +182,9 @@
                 app:suffixTextColor="@color/main_blue">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/familiya"
                     android:fontFamily="@font/framd"
+                    android:textStyle="bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:inputType="textEmailAddress"
@@ -259,7 +263,9 @@
                 app:suffixTextColor="@color/main_blue">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/ata_ady"
                     android:fontFamily="@font/framd"
+                    android:textStyle="bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:inputType="textEmailAddress"
@@ -340,7 +346,9 @@
                 app:suffixTextColor="@color/main_blue">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/doglan"
                     android:fontFamily="@font/framd"
+                    android:textStyle="bold"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:inputType="textEmailAddress"
@@ -420,7 +428,9 @@
                 app:suffixTextColor="@color/main_blue">
 
             <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/yer"
                 android:fontFamily="@font/framd"
+                android:textStyle="bold"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:inputType="textEmailAddress"

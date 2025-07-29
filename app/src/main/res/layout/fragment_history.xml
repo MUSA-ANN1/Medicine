@@ -95,6 +95,7 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/onkimagtxt"
                 android:fontFamily="@font/framd"
                 android:layout_margin="7dp"
                 android:layout_width="match_parent"
@@ -113,67 +114,7 @@
                     android:id="@+id/myLinearLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical" >
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_marginStart="7dp"
-                        android:layout_marginBottom="7dp"
-                        android:layout_marginEnd="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                </LinearLayout>
+                    android:orientation="vertical" />
             </ScrollView>
 
 

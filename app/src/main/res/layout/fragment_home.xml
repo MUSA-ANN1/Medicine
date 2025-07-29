@@ -98,6 +98,7 @@
 
 
             <androidx.cardview.widget.CardView
+                android:id="@+id/goshmak_card"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:backgroundTint="@color/box_fragment"
@@ -142,11 +143,12 @@
             </androidx.cardview.widget.CardView>
 
             <TextView
+                android:id="@+id/beylekiler"
                 android:fontFamily="@font/framd"
                 android:layout_margin="7dp"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:text="Beýlekiler"
+                android:text="Hassalar"
                 android:textColor="@color/main_blue"
                 android:textSize="18dp"
                 android:gravity="bottom|left"
@@ -159,66 +161,22 @@
                 <LinearLayout
                     android:id="@+id/myLinearLayout"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:orientation="vertical" >
 
-                    <androidx.cardview.widget.CardView
+                    <TextView
+                        android:id="@+id/errortxt_Find"
                         android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_marginStart="7dp"
-                        android:layout_marginBottom="7dp"
-                        android:layout_marginEnd="7dp"
-                        app:cardCornerRadius="12dp"/>
+                        android:layout_height="0dp"
+                        android:text="Hassa tapylmady!"
+                        android:fontFamily="@font/framd"
+                        android:textStyle="bold"
+                        android:textColor="@color/main_red"
+                        android:textSize="25dp"
+                        android:gravity="center"
+                        android:paddingTop="100dp"
+                        tools:ignore="Suspicious0dp" />
 
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
-
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="match_parent"
-                        android:layout_height="65dp"
-                        android:backgroundTint="@color/box_fragment"
-                        android:layout_margin="7dp"
-                        app:cardCornerRadius="12dp"/>
 
                 </LinearLayout>
             </ScrollView>

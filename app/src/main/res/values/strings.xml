@@ -8,8 +8,10 @@ like a .exe file on Windows or a .dmg file
 on macOS – it\'s a single package containing
 everything an app needs to run.\
 \
+\
 Here\'s a breakdown of what an APK is, how
 it works, and what\'s inside:\
+\
 \
 Programma döredijisi: Annagulyýew Musa
 Dizaýner: Annagulyýewa Suraý
@@ -17,7 +19,6 @@ Database: Mämmetgeldiýew Ysmaýyl
 Company: TrioWeb\
 \
 \
+\
 Sag bolun!</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

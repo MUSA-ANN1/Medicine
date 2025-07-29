@@ -4,10 +4,13 @@ import android.content.Context;
 // import android.graphics.Color; // No longer needed if using color resource for text
 import android.graphics.Typeface; // For loading custom font
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;import androidx.annotation.NonNull;
@@ -17,9 +20,15 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat; // For loading font
 import androidx.fragment.app.Fragment;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+
 public class HomeFragment extends Fragment {
     private View rootView;
     LinearLayout myLinearLayout = null;
+    public static TextView beyleki = null;
     public static String[] client = {"Maksat Maksatow", "Aman Amanow", "John Wick", "TheRock Rocklyyew", "John Nick", "Kel Kelbabayew", "Magtymguly Pyragy", "Elon Musk", "John Cena"};
 
     @Nullable
@@ -27,16 +36,60 @@ public class HomeFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         rootView = inflater.inflate(R.layout.fragment_home, container, false);
         myLinearLayout = rootView.findViewById(R.id.myLinearLayout);
+        CardView c = rootView.findViewById(R.id.goshmak_card);
+        EditText e = rootView.findViewById(R.id.editText);
+
+        beyleki = rootView.findViewById(R.id.beylekiler);
+
+        c.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ManActivity.bottomNavigationView.setSelectedItemId(R.id.add0);
+                requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.flFragment, new AddFragment())
+                        .addToBackStack(null)
+                        .commit();
+            }
+        });
+
+        e.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (String.valueOf(e.getText()).isEmpty() || String.valueOf(e.getText()) == null) {
+                    populateClientList(client);
+                    beyleki.setVisibility(View.VISIBLE);
+                } else {
+                    String e_t = s.toString();
+                    String[] client_a = findMatchingClients(e_t, client);
+                    if (client_a.length == 0 && !e_t.isEmpty()) {
+                        beyleki.setVisibility(View.INVISIBLE);
+                        populateClientList(client_a);
+                    } else {
+                        populateClientList(client_a);
+                    }
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
         return rootView;
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        populateClientList();
+        populateClientList(client);
     }
 
-    public void populateClientList() {
+    public void populateClientList(String[] client) {
         if (myLinearLayout == null || getContext() == null) {
             return;
         }
@@ -134,5 +187,39 @@ public class HomeFragment extends Fragment {
         }
         float density = getContext().getResources().getDisplayMetrics().density;
         return Math.round((float) dp * density);
+    }
+
+
+    public static String[] findMatchingClients(String e, String[] client) {
+        if (e == null || e.isEmpty()) {
+            return new String[0];
+        }
+
+        List<String> answer = new ArrayList<>();
+
+        for (String ady : client) {
+            if (ady == null || ady.isEmpty()) {
+                continue;
+            }
+
+            String e_l = e.toLowerCase();
+            String ady_l = ady.toLowerCase();
+
+
+
+            int s = 0;
+
+            for (int i = 0; i < e.length(); i++) {
+                if (i < ady_l.length()) {
+                    if (e_l.charAt(i) == ady_l.charAt(i)) s++;
+                }
+            }
+
+            if (s == e.length()) {
+                answer.add(ady);
+            }
+        }
+
+        return answer.toArray(new String[0]);
     }
 }
