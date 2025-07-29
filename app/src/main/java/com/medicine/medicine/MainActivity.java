@@ -3,6 +3,8 @@ package com.medicine.medicine;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -38,5 +40,30 @@ public class MainActivity extends AppCompatActivity {
 
     public void kitap(View view) {
         startActivity(new Intent(MainActivity.this, Kitap.class));
+    }
+
+
+
+    /********************************/
+    public static boolean developer_b;
+    int san = 0;
+    int a = 0;
+
+    public void developer_mode(View v) {
+        san++;
+        if (san == 4) {
+            if (a == 0) {
+                developer_b = true;
+
+                Toast.makeText(MainActivity.this, "You're in developer mode", Toast.LENGTH_SHORT).show();
+                a++;
+            } else {
+                developer_b = false;
+
+                Toast.makeText(MainActivity.this, "You're NOT in developer mode", Toast.LENGTH_SHORT).show();
+                a--;
+            }
+            san = 0;
+        }
     }
 }

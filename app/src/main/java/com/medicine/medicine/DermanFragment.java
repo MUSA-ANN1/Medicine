@@ -2,16 +2,25 @@ package com.medicine.medicine;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TableLayout;
+import android.widget.TableRow;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.material.button.MaterialButton;
 
 import java.util.Date;
 
@@ -21,6 +30,12 @@ public class DermanFragment extends Fragment {
     public static String welayat;
     public static String saher;
     public static String jyns;
+
+    private String[][] medicineData = {
+            {"Analgin", "2", "N1,2,3", "40 TMT"},
+            {"Ukol", "1", "N1,2", "100 TMT"},
+            {"Parasetamol", "5", "N3", "15 TMT"}
+    };
 
     @SuppressLint({"MissingInflatedId", "LocalSuppress"})
     @Nullable
@@ -33,14 +48,13 @@ public class DermanFragment extends Fragment {
         kod.setText(id(ady, doglan, welayat, saher));
 
         EditText et = view.findViewById(R.id.counter);
-        Button plus = view.findViewById(R.id.plus_b);
-        Button minus = view.findViewById(R.id.minus_m);
+        MaterialButton plus = view.findViewById(R.id.plus_b);
+        MaterialButton minus = view.findViewById(R.id.minus_m);
 
         plus.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String p = String.valueOf(Integer.parseInt(et.getText().toString())+1);
-                et.setText(p);
+                et.setText(String.valueOf(Integer.parseInt(et.getText().toString()) + 1));
             }
         });
 
@@ -54,15 +68,63 @@ public class DermanFragment extends Fragment {
             }
         });
 
+        TableLayout table = view.findViewById(R.id.derman_table);
+        TableRow headerRow = (TableRow) table.getChildAt(0);
+
+        final int[] columnWidths = new int[headerRow.getChildCount()];
+        headerRow.post(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < headerRow.getChildCount(); i++) {
+                    View headerCell = headerRow.getChildAt(i);
+                    columnWidths[i] = headerCell.getWidth();
+                }
+
+                addDataRows(table, columnWidths);
+            }
+        });
+
         return view;
     }
 
-    public static String id(String ady, String doglan, String welayat, String saher) {
-        /*String ady = "Musa Annagulyyew Tuwakowic";
-        String doglan = "05.10.2010";
-        String welayat = "Balkan";
-        String saher = "Balkanabat";*/
+    private void addDataRows(TableLayout table, int[] columnWidths) {
+        for (int i = 0; i < medicineData.length; i++) {
+            TableRow row = new TableRow(getContext());
+            row.setLayoutParams(new TableLayout.LayoutParams(
+                    TableLayout.LayoutParams.MATCH_PARENT,
+                    TableLayout.LayoutParams.WRAP_CONTENT));
 
+            // Alternate row colors
+            int backgroundRes = i % 2 == 0 ? R.color.back_fragment : R.color.box_fragment;
+            row.setBackgroundResource(backgroundRes);
+
+            for (int j = 0; j < medicineData[i].length; j++) {
+                TextView textView = new TextView(getContext());
+
+                // Set EXACT same width as header column
+                TableRow.LayoutParams params = new TableRow.LayoutParams(
+                        columnWidths[j],
+                        (int) TypedValue.applyDimension(
+                                TypedValue.COMPLEX_UNIT_DIP,
+                                25,
+                                getResources().getDisplayMetrics()));
+
+                textView.setLayoutParams(params);
+                textView.setText(medicineData[i][j]);
+                textView.setTextColor(ContextCompat.getColor(getContext(), R.color.main_blue));
+                textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
+                textView.setGravity(Gravity.CENTER);
+                textView.setTypeface(ResourcesCompat.getFont(getContext(), R.font.framd));
+                textView.setSingleLine(true);
+                textView.setEllipsize(TextUtils.TruncateAt.END);
+
+                row.addView(textView);
+            }
+            table.addView(row);
+        }
+    }
+
+    public static String id(String ady, String doglan, String welayat, String saher) {
         String[] AFA = ady.split(" ");
         String[] yas = doglan.split("\\.");
 

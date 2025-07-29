@@ -76,6 +76,7 @@
     </LinearLayout>
 
     <TextView
+        android:onClick="developer_mode"
         android:id="@+id/textView"
         android:layout_width="195dp"
         android:layout_height="39dp"

@@ -3,6 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="text_grey">#9B9B9B</color>
+    <color name="highlight_grey">#D0D0D0</color>
 
     <color name="back_blue">#CED5E1</color>
     <color name="main_blue">#00638D</color>
