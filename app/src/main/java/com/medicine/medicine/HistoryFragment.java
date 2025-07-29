@@ -28,7 +28,7 @@ public class HistoryFragment extends Fragment {
     private View rootView;
     LinearLayout myLinearLayout = null;
     public static TextView beyleki = null;
-    String[] client = HomeFragment.client;
+    ArrayList<String> client = HomeFragment.client;
 
     @Nullable
     @Override
@@ -51,8 +51,8 @@ public class HistoryFragment extends Fragment {
                     beyleki.setVisibility(View.VISIBLE);
                 } else {
                     String e_t = s.toString();
-                    String[] client_a = findMatchingClients(e_t, client);
-                    if (client_a.length == 0 && !e_t.isEmpty()) {
+                    ArrayList<String> client_a = findMatchingClients(e_t, client);
+                    if (client_a.isEmpty() && !e_t.isEmpty()) {
                         beyleki.setVisibility(View.INVISIBLE);
                         populateClientList(client_a);
                     } else {
@@ -76,7 +76,7 @@ public class HistoryFragment extends Fragment {
         populateClientList(client);
     }
 
-    public void populateClientList(String[] client) {
+    public void populateClientList(ArrayList<String> client) {
         if (myLinearLayout == null || getContext() == null) {
             return;
         }
@@ -177,12 +177,12 @@ public class HistoryFragment extends Fragment {
     }
 
 
-    public static String[] findMatchingClients(String e, String[] client) {
+    public static ArrayList<String> findMatchingClients(String e, ArrayList<String> client) {
         if (e == null || e.isEmpty()) {
-            return new String[0];
+            return new ArrayList<>();
         }
 
-        List<String> answer = new ArrayList<>();
+        ArrayList<String> answer = new ArrayList<>();
 
         for (String ady : client) {
             if (ady == null || ady.isEmpty()) {
@@ -207,6 +207,6 @@ public class HistoryFragment extends Fragment {
             }
         }
 
-        return answer.toArray(new String[0]);
+        return answer;
     }
 }

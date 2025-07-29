@@ -29,7 +29,7 @@ public class HomeFragment extends Fragment {
     private View rootView;
     LinearLayout myLinearLayout = null;
     public static TextView beyleki = null;
-    public static String[] client = {"Maksat Maksatow", "Aman Amanow", "John Wick", "TheRock Rocklyyew", "John Nick", "Kel Kelbabayew", "Magtymguly Pyragy", "Elon Musk", "John Cena"};
+    public static ArrayList<String> client = new ArrayList<>(Arrays.asList("Maksat Maksatow", "Aman Amanow", "John Wick", "TheRock Rocklyyew", "John Nick", "Kel Kelbabayew", "Magtymguly Pyragy", "Elon Musk", "John Cena"));
 
     @Nullable
     @Override
@@ -65,8 +65,8 @@ public class HomeFragment extends Fragment {
                     beyleki.setVisibility(View.VISIBLE);
                 } else {
                     String e_t = s.toString();
-                    String[] client_a = findMatchingClients(e_t, client);
-                    if (client_a.length == 0 && !e_t.isEmpty()) {
+                    ArrayList<String> client_a = findMatchingClients(e_t, client);
+                    if (client_a.isEmpty() && !e_t.isEmpty()) {
                         beyleki.setVisibility(View.INVISIBLE);
                         populateClientList(client_a);
                     } else {
@@ -89,7 +89,7 @@ public class HomeFragment extends Fragment {
         populateClientList(client);
     }
 
-    public void populateClientList(String[] client) {
+    public void populateClientList(ArrayList<String> client) {
         if (myLinearLayout == null || getContext() == null) {
             return;
         }
@@ -190,12 +190,12 @@ public class HomeFragment extends Fragment {
     }
 
 
-    public static String[] findMatchingClients(String e, String[] client) {
+    public static ArrayList<String> findMatchingClients(String e, ArrayList<String> client) {
         if (e == null || e.isEmpty()) {
-            return new String[0];
+            return new ArrayList<>();
         }
 
-        List<String> answer = new ArrayList<>();
+        ArrayList<String> answer = new ArrayList<>();
 
         for (String ady : client) {
             if (ady == null || ady.isEmpty()) {
@@ -220,6 +220,6 @@ public class HomeFragment extends Fragment {
             }
         }
 
-        return answer.toArray(new String[0]);
+        return answer;
     }
 }

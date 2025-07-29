@@ -2,6 +2,7 @@ package com.medicine.medicine;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.print.PrintAttributes;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -10,18 +11,22 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ScrollView;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.button.MaterialButton;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 
 public class DermanFragment extends Fragment {
@@ -31,11 +36,10 @@ public class DermanFragment extends Fragment {
     public static String saher;
     public static String jyns;
 
-    private String[][] medicineData = {
-            {"Analgin", "2", "N1,2,3", "40 TMT"},
-            {"Ukol", "1", "N1,2", "100 TMT"},
-            {"Parasetamol", "5", "N3", "15 TMT"}
-    };
+    private String[][] medicineData = {};
+
+    ArrayList<String> dermanlar = new ArrayList<>(Arrays.asList());
+    ArrayList<String> sany = new ArrayList<>(Arrays.asList());
 
     @SuppressLint({"MissingInflatedId", "LocalSuppress"})
     @Nullable
@@ -50,6 +54,15 @@ public class DermanFragment extends Fragment {
         EditText et = view.findViewById(R.id.counter);
         MaterialButton plus = view.findViewById(R.id.plus_b);
         MaterialButton minus = view.findViewById(R.id.minus_m);
+
+        et.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                if (et.getText().toString().isEmpty()) {
+                    et.setText("1");
+                }
+            }
+        });
 
         plus.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -68,6 +81,10 @@ public class DermanFragment extends Fragment {
             }
         });
 
+        CardView c = view.findViewById(R.id.cardview_derman);
+        ScrollView s = view.findViewById(R.id.scroll_derman);
+        s.setEnabled(false);
+
         TableLayout table = view.findViewById(R.id.derman_table);
         TableRow headerRow = (TableRow) table.getChildAt(0);
 
@@ -84,9 +101,77 @@ public class DermanFragment extends Fragment {
             }
         });
 
+        if (c.getHeight() >= 200) {
+            s.setEnabled(true);
+            int heightInPixels = (int) TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_DIP,
+                    200,
+                    getResources().getDisplayMetrics());
+            c.getLayoutParams().height = heightInPixels;
+            c.requestLayout();
+        }
+
+
+        Button b_ok = view.findViewById(R.id.ok_d);
+        b_ok.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ok(view, et);
+            }
+        });
+
+
+        Button b_tassyklamak = view.findViewById(R.id.button);
+        b_tassyklamak.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String[] AFA = ady.split(" ");
+                HomeFragment.client.add(AFA[0] + " " + AFA[1]);
+
+                requireActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.flFragment, new HomeFragment())
+                        .addToBackStack(null)
+                        .commit();
+            }
+        });
+
         return view;
     }
 
+    public void ok(View v, EditText et) {
+        EditText e = v.findViewById(R.id.editText3);
+
+        String derman = e.getText().toString();
+        String san = et.getText().toString();
+        String number = "N1";
+        String baha = "50 TMT";
+
+        e.setText("");
+        et.setText("1");
+
+        medicineData = new String[][]{{derman, san, number, baha}};
+        dermanlar.add(derman);
+        sany.add(san);
+
+        TableLayout table = v.findViewById(R.id.derman_table);
+        TableRow headerRow = (TableRow) table.getChildAt(0);
+
+        final int[] columnWidths = new int[headerRow.getChildCount()];
+        headerRow.post(new Runnable() {
+            @Override
+            public void run() {
+                for (int i = 0; i < headerRow.getChildCount(); i++) {
+                    View headerCell = headerRow.getChildAt(i);
+                    columnWidths[i] = headerCell.getWidth();
+                }
+
+                addDataRows(table, columnWidths);
+            }
+        });
+    }
+
+    @SuppressLint("SetTextI18n")
     private void addDataRows(TableLayout table, int[] columnWidths) {
         for (int i = 0; i < medicineData.length; i++) {
             TableRow row = new TableRow(getContext());
@@ -94,7 +179,6 @@ public class DermanFragment extends Fragment {
                     TableLayout.LayoutParams.MATCH_PARENT,
                     TableLayout.LayoutParams.WRAP_CONTENT));
 
-            // Alternate row colors
             int backgroundRes = i % 2 == 0 ? R.color.back_fragment : R.color.box_fragment;
             row.setBackgroundResource(backgroundRes);
 
@@ -146,9 +230,9 @@ public class DermanFragment extends Fragment {
         String lowerCaseSurname = surname.trim().toLowerCase();
         String ahyrky = "";
 
-        if (jyns != "") {
+        if (!jyns.isEmpty()) {
             ahyrky = jyns;
-        } else if (jyns == "") {
+        } else if (jyns.isEmpty()) {
             if (lowerCaseSurname.endsWith("owa") ||
                     lowerCaseSurname.endsWith("ewa") ||
                     lowerCaseSurname.endsWith("ina") ||
