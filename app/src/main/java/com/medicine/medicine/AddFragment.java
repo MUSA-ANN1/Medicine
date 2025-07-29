@@ -91,18 +91,18 @@ public class AddFragment extends Fragment {
 
         MaterialButton button = view.findViewById(R.id.button_d);
         button.setOnClickListener(v -> {
-            String afa = ady.getText().toString()+" "
-                    +familiya.getText().toString()+" "
-                    +ata_ady.getText().toString();
-            String[] ws = yer.getText().toString().split("\\s+");
-            String welayat = ws[0];
-            String saher = ws[1];
-            String dog = doglan.getText().toString();
             String err = "Maglumatlary dolduryň!";
 
-            if (yer.getText() == null) {
+            if (yer.getText().toString().isEmpty()) {
                 Toast.makeText(getContext(), err, Toast.LENGTH_SHORT).show();
             } else {
+                String afa = ady.getText().toString()+" "
+                        +familiya.getText().toString()+" "
+                        +ata_ady.getText().toString();
+                String[] ws = yer.getText().toString().split("\\s+");
+                String welayat = ws[0];
+                String saher = ws[1];
+                String dog = doglan.getText().toString();
                 DermanFragment.ady = afa;
                 DermanFragment.doglan = dog;
                 DermanFragment.welayat = welayat;
