@@ -21,11 +21,35 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".login"
+            android:name=".HandoverActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".PharmacyActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".AdminActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".UltraActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".UserActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".login"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="behind"
+            android:theme="@style/Theme.Medicine.Sheet"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".MainActivity"
+            android:theme="@style/Theme.Medicine.Start"
             android:exported="true"
             android:screenOrientation="portrait" >
             <intent-filter>

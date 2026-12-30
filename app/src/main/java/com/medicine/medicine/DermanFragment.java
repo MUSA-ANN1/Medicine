@@ -2,8 +2,8 @@ package com.medicine.medicine;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.print.PrintAttributes;
 import android.text.TextUtils;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -11,249 +11,310 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ScrollView;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.cardview.widget.CardView;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
-import com.google.android.material.button.MaterialButton;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestoreException;
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
+/** Writes a prescription, for a patient just entered in AddFragment or for an existing one. */
 public class DermanFragment extends Fragment {
+    // Details of the new patient, set by AddFragment.
     public static String ady;
     public static String doglan;
     public static String welayat;
     public static String saher;
     public static String jyns;
 
-    private String[][] medicineData = {};
+    private static final String ARG_ADDRESS = "address";
+    private static final String STATE_ADDRESS = "address";
+    private static final int MAX_MEDICINES = 50;
+    private static final int VISIBLE_ROWS = 4;
+    private static final int ROW_DP = 40;
+    /** Column widths of the table, the same as its heading in fragment_derman.xml. */
+    private static final float[] COLUMNS = {1.3f, 0.55f, 1.2f, 1.2f};
 
-    ArrayList<String> dermanlar = new ArrayList<>(Arrays.asList());
-    ArrayList<String> sany = new ArrayList<>(Arrays.asList());
+    /** A medicine being prescribed, with the cheapest pharmacy found for it so far. */
+    static final class Line {
+        final Medicine medicine;
+        boolean searched;
+        Offer offer;
 
-    @SuppressLint({"MissingInflatedId", "LocalSuppress"})
+        Line(Medicine medicine) {
+            this.medicine = medicine;
+        }
+    }
+
+    final List<Line> lines = new ArrayList<>();
+
+    private String address;
+    private boolean saved;
+    /** The new patient's PIN, once saved. */
+    private String pin;
+
+    static DermanFragment forPatient(String address) {
+        Bundle args = new Bundle();
+        args.putString(ARG_ADDRESS, address);
+        DermanFragment fragment = new DermanFragment();
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    private boolean isExistingPatient() {
+        return getArguments() != null && getArguments().containsKey(ARG_ADDRESS);
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (isExistingPatient()) {
+            address = requireArguments().getString(ARG_ADDRESS);
+            return;
+        }
+        // Keep the same address when the screen is recreated, e.g. on rotation.
+        address = savedInstanceState == null ? null : savedInstanceState.getString(STATE_ADDRESS);
+        if (address == null) {
+            address = PatientAddress.generate();
+        }
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_ADDRESS, address);
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_derman, container, false);
 
         TextView kod = view.findViewById(R.id.editText6);
+        kod.setText(address);
 
-        kod.setText(id(ady, doglan, welayat, saher));
+        EditText name = view.findViewById(R.id.editText3);
+        EditText counter = view.findViewById(R.id.counter);
+        counter.setOnFocusChangeListener((v, hasFocus) -> {
+            if (counter.getText().toString().isEmpty()) {
+                counter.setText("1");
+            }
+        });
+        view.findViewById(R.id.plus_b).setOnClickListener(v ->
+                counter.setText(String.valueOf(Math.min(9999, count(counter) + 1))));
+        view.findViewById(R.id.minus_m).setOnClickListener(v ->
+                counter.setText(String.valueOf(Math.max(1, count(counter) - 1))));
 
-        EditText et = view.findViewById(R.id.counter);
-        MaterialButton plus = view.findViewById(R.id.plus_b);
-        MaterialButton minus = view.findViewById(R.id.minus_m);
-
-        et.setOnFocusChangeListener(new View.OnFocusChangeListener() {
-            @Override
-            public void onFocusChange(View v, boolean hasFocus) {
-                if (et.getText().toString().isEmpty()) {
-                    et.setText("1");
-                }
+        view.findViewById(R.id.ok_d).setOnClickListener(v -> {
+            String derman = name.getText().toString().trim();
+            int san = count(counter);
+            if (derman.isEmpty() || derman.length() > Product.MAX_NAME || san < 1) {
+                message("Dermanyň adyny we sanyny ýazyň!");
+            } else if (lines.size() >= MAX_MEDICINES) {
+                message("Iň köp " + MAX_MEDICINES + " derman!");
+            } else {
+                name.setText("");
+                counter.setText("1");
+                add(new Line(new Medicine(derman, san)));
             }
         });
 
-        plus.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                et.setText(String.valueOf(Integer.parseInt(et.getText().toString()) + 1));
+        Button confirm = view.findViewById(R.id.button);
+        confirm.setOnClickListener(v -> {
+            if (lines.isEmpty()) {
+                message("Ilki derman goşuň!");
+            } else {
+                save(confirm, kod);
             }
         });
-
-        minus.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (Integer.parseInt(et.getText().toString()) >= 2) {
-                    String m = String.valueOf(Integer.parseInt(et.getText().toString())-1);
-                    et.setText(m);
-                }
-            }
-        });
-
-        CardView c = view.findViewById(R.id.cardview_derman);
-        ScrollView s = view.findViewById(R.id.scroll_derman);
-        s.setEnabled(false);
-
-        TableLayout table = view.findViewById(R.id.derman_table);
-        TableRow headerRow = (TableRow) table.getChildAt(0);
-
-        final int[] columnWidths = new int[headerRow.getChildCount()];
-        headerRow.post(new Runnable() {
-            @Override
-            public void run() {
-                for (int i = 0; i < headerRow.getChildCount(); i++) {
-                    View headerCell = headerRow.getChildAt(i);
-                    columnWidths[i] = headerCell.getWidth();
-                }
-
-                addDataRows(table, columnWidths);
-            }
-        });
-
-        if (c.getHeight() >= 200) {
-            s.setEnabled(true);
-            int heightInPixels = (int) TypedValue.applyDimension(
-                    TypedValue.COMPLEX_UNIT_DIP,
-                    200,
-                    getResources().getDisplayMetrics());
-            c.getLayoutParams().height = heightInPixels;
-            c.requestLayout();
-        }
-
-
-        Button b_ok = view.findViewById(R.id.ok_d);
-        b_ok.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                ok(view, et);
-            }
-        });
-
-
-        Button b_tassyklamak = view.findViewById(R.id.button);
-        b_tassyklamak.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String[] AFA = ady.split(" ");
-                HomeFragment.client.add(AFA[0] + " " + AFA[1]);
-
-                requireActivity().getSupportFragmentManager()
-                        .beginTransaction()
-                        .replace(R.id.flFragment, new HomeFragment())
-                        .addToBackStack(null)
-                        .commit();
-            }
-        });
-
         return view;
     }
 
-    public void ok(View v, EditText et) {
-        EditText e = v.findViewById(R.id.editText3);
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        showLines();
+    }
 
-        String derman = e.getText().toString();
-        String san = et.getText().toString();
-        String number = "N1";
-        String baha = "50 TMT";
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (saved) {
+            // The save finished while the app was in the background.
+            requireView().post(this::openPatient);
+        }
+    }
 
-        e.setText("");
-        et.setText("1");
+    /** The number typed, or 0 if it is not a whole number from 1 to 9999. */
+    private static int count(EditText counter) {
+        String text = counter.getText().toString();
+        return text.matches("[1-9][0-9]{0,3}") ? Integer.parseInt(text) : 0;
+    }
 
-        medicineData = new String[][]{{derman, san, number, baha}};
-        dermanlar.add(derman);
-        sany.add(san);
-
-        TableLayout table = v.findViewById(R.id.derman_table);
-        TableRow headerRow = (TableRow) table.getChildAt(0);
-
-        final int[] columnWidths = new int[headerRow.getChildCount()];
-        headerRow.post(new Runnable() {
-            @Override
-            public void run() {
-                for (int i = 0; i < headerRow.getChildCount(); i++) {
-                    View headerCell = headerRow.getChildAt(i);
-                    columnWidths[i] = headerCell.getWidth();
-                }
-
-                addDataRows(table, columnWidths);
+    private void add(Line line) {
+        lines.add(line);
+        showLines();
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+            return;
+        }
+        PharmacyStore.find(line.medicine.name).addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                line.searched = true;
+                line.offer = Offer.cheapest(task.getResult(), line.medicine.name,
+                        line.medicine.quantity);
+            } else {
+                Log.w("DermanFragment", "Could not search pharmacies", task.getException());
+            }
+            if (getView() != null) {
+                showLines();
             }
         });
     }
 
     @SuppressLint("SetTextI18n")
-    private void addDataRows(TableLayout table, int[] columnWidths) {
-        for (int i = 0; i < medicineData.length; i++) {
-            TableRow row = new TableRow(getContext());
-            row.setLayoutParams(new TableLayout.LayoutParams(
-                    TableLayout.LayoutParams.MATCH_PARENT,
-                    TableLayout.LayoutParams.WRAP_CONTENT));
-
-            int backgroundRes = i % 2 == 0 ? R.color.back_fragment : R.color.box_fragment;
-            row.setBackgroundResource(backgroundRes);
-
-            for (int j = 0; j < medicineData[i].length; j++) {
-                TextView textView = new TextView(getContext());
-
-                // Set EXACT same width as header column
-                TableRow.LayoutParams params = new TableRow.LayoutParams(
-                        columnWidths[j],
-                        (int) TypedValue.applyDimension(
-                                TypedValue.COMPLEX_UNIT_DIP,
-                                25,
-                                getResources().getDisplayMetrics()));
-
-                textView.setLayoutParams(params);
-                textView.setText(medicineData[i][j]);
-                textView.setTextColor(ContextCompat.getColor(getContext(), R.color.main_blue));
-                textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
-                textView.setGravity(Gravity.CENTER);
-                textView.setTypeface(ResourcesCompat.getFont(getContext(), R.font.framd));
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-
-                row.addView(textView);
-            }
+    void showLines() {
+        TableLayout table = requireView().findViewById(R.id.derman_table);
+        table.removeViews(1, table.getChildCount() - 1);
+        long total = 0;
+        boolean complete = true;
+        for (int i = 0; i < lines.size(); i++) {
+            Line line = lines.get(i);
+            String unknown = line.searched ? "Ýok" : "-";
+            TableRow row = new TableRow(requireContext());
+            row.setBackgroundResource(i % 2 == 0 ? R.color.back_fragment : R.color.box_fragment);
+            addCell(row, line.medicine.name);
+            addCell(row, String.valueOf(line.medicine.quantity));
+            addCell(row, line.offer == null ? unknown : line.offer.pharmacy);
+            addCell(row, line.offer == null ? unknown
+                    : Product.formatPrice(line.offer.product.priceTenge) + " TMT");
+            row.setOnClickListener(v -> OffersDialog.show(requireActivity(), line.medicine.name,
+                    () -> {
+                        lines.remove(line);
+                        if (getView() != null) {
+                            showLines();
+                        }
+                    }));
             table.addView(row);
-        }
-    }
-
-    public static String id(String ady, String doglan, String welayat, String saher) {
-        String[] AFA = ady.split(" ");
-        String[] yas = doglan.split("\\.");
-
-        Date date = new Date();
-        String yasy = String.valueOf(date.getYear() + 1900 - Integer.parseInt(yas[2]));
-
-        String jyns = jynslar(AFA[1]);
-
-        String full = String.valueOf(AFA[0].charAt(0))
-                + String.valueOf(AFA[1].charAt(0))
-                + String.valueOf(AFA[2].charAt(0))
-                + yas[0] + yas[1] + yasy + jyns
-                + welayat.charAt(0) + saher.charAt(0);
-
-        return full;
-    }
-
-    public static String jynslar(String surname) {
-        String lowerCaseSurname = surname.trim().toLowerCase();
-        String ahyrky = "";
-
-        if (!jyns.isEmpty()) {
-            ahyrky = jyns;
-        } else if (jyns.isEmpty()) {
-            if (lowerCaseSurname.endsWith("owa") ||
-                    lowerCaseSurname.endsWith("ewa") ||
-                    lowerCaseSurname.endsWith("ina") ||
-                    lowerCaseSurname.endsWith("aýa") ||
-                    lowerCaseSurname.endsWith("skaýa")) {
-                ahyrky = "A";
-            }
-
-            if (lowerCaseSurname.endsWith("ow") ||
-                    lowerCaseSurname.endsWith("ew") ||
-                    lowerCaseSurname.endsWith("in") ||
-                    lowerCaseSurname.endsWith("ý") ||
-                    lowerCaseSurname.endsWith("oý") ||
-                    lowerCaseSurname.endsWith("sky") ||
-                    lowerCaseSurname.endsWith("skiý")) {
-                ahyrky = "E";
+            if (line.offer == null) {
+                complete = false;
             } else {
-                ahyrky = "~";
+                total += line.offer.product.priceTenge * line.medicine.quantity;
             }
         }
+        // "+" means the price of at least one medicine is not known.
+        ((TextView) requireView().findViewById(R.id.total_price)).setText("Jemi bahasy: "
+                + (total == 0 ? "" : Product.formatPrice(total) + (complete ? "" : "+") + " TMT"));
 
-        return ahyrky;
+        // Long lists scroll inside the card, so the confirm button stays on the screen.
+        View card = requireView().findViewById(R.id.cardview_derman);
+        card.getLayoutParams().height = lines.size() > VISIBLE_ROWS
+                ? dp(25 + ROW_DP * VISIBLE_ROWS + ROW_DP / 2)
+                : ViewGroup.LayoutParams.WRAP_CONTENT;
+        card.requestLayout();
+    }
+
+    private void addCell(TableRow row, String text) {
+        TextView cell = new TextView(requireContext());
+        cell.setLayoutParams(new TableRow.LayoutParams(0, dp(ROW_DP),
+                COLUMNS[row.getChildCount()]));
+        cell.setText(text);
+        cell.setTextColor(ContextCompat.getColor(requireContext(), R.color.main_blue));
+        cell.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+        cell.setGravity(Gravity.CENTER);
+        cell.setPadding(dp(3), 0, dp(3), 0);
+        cell.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.lexend_semibold));
+        cell.setSingleLine(true);
+        cell.setEllipsize(TextUtils.TruncateAt.END);
+        row.addView(cell);
+    }
+
+    private int dp(int value) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
+                getResources().getDisplayMetrics());
+    }
+
+    private void save(Button button, TextView kod) {
+        List<Medicine> medicines = new ArrayList<>();
+        for (Line line : lines) {
+            medicines.add(line.medicine);
+        }
+        Task<Void> saving;
+        String newPin = isExistingPatient() ? null : Pin.generate();
+        if (isExistingPatient()) {
+            saving = PrescriptionStore.addPrescription(address, medicines);
+        } else {
+            Map<String, Object> patient = new HashMap<>();
+            patient.put("fullName", ady);
+            patient.put("birthDate", doglan);
+            patient.put("province", welayat);
+            patient.put("city", saher);
+            patient.put("gender", "A".equals(jyns) ? "female" : "male");
+            saving = PrescriptionStore.saveNewPatient(address, patient, newPin, medicines);
+        }
+
+        button.setEnabled(false);
+        saving.addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                saved = true;
+                pin = newPin;
+                if (isAdded() && !isStateSaved()) {
+                    message("Ýatda saklandy: " + address);
+                    openPatient();
+                }
+                return;
+            }
+            Exception error = task.getException();
+            Log.w("DermanFragment", "Could not save the prescription", error);
+            if (!isAdded()) {
+                return;
+            }
+            button.setEnabled(true);
+            if (!isExistingPatient() && error instanceof FirebaseFirestoreException
+                    && ((FirebaseFirestoreException) error).getCode()
+                    == FirebaseFirestoreException.Code.ALREADY_EXISTS) {
+                address = PatientAddress.generate();
+                kod.setText(address);
+            }
+            message("Ýatda saklanmady, täzeden synanyşyň!");
+        });
+    }
+
+    /** Leaves this form so that Back cannot return to it and save the same thing twice. */
+    void openPatient() {
+        if (!isAdded() || isStateSaved()) {
+            return;
+        }
+        FragmentManager manager = getParentFragmentManager();
+        if (isExistingPatient()) {
+            manager.popBackStack();
+            return;
+        }
+        if (pin != null) {
+            Pin.show(requireContext(), address, pin);
+        }
+        manager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        ManActivity.bottomNavigationView.setSelectedItemId(R.id.home0);
+        manager.beginTransaction()
+                .replace(R.id.flFragment, PatientFragment.of(address))
+                .addToBackStack(null)
+                .commit();
+    }
+
+    private void message(String text) {
+        Toast.makeText(requireContext(), text, Toast.LENGTH_LONG).show();
     }
 }

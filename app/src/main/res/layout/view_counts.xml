@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:background="@drawable/box"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp">
+
+    <TextView
+        android:id="@+id/count_patients"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="4dp"
+        android:text="Hassalar: ..."
+        android:textColor="@color/main_blue"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/count_prescriptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="4dp"
+        android:text="Ýazylan reseptler: ..."
+        android:textColor="@color/main_blue"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/count_given"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="4dp"
+        android:text="Berlen dermanlar: ..."
+        android:textColor="@color/main_blue"
+        android:textSize="16sp" />
+</LinearLayout>

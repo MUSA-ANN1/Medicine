@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/back_fragment"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:id="@+id/flFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/user_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Ýüklenýär..."
+            android:textColor="@color/main_blue"
+            android:textSize="18sp" />
+
+        <ScrollView
+            android:id="@+id/link_form"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="64dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:fontFamily="@font/lexend_semibold"
+                    android:text="Salgyňyzy baglaň"
+                    android:textColor="@color/main_blue"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Lukmanyň beren salgysyny, PIN-ini we doglan günüňizi ýazyň. Muny diňe bir gezek etmeli."
+                    android:textColor="@color/main_blue"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:labelFor="@id/link_address"
+                    android:text="Salgy"
+                    android:textColor="@color/main_blue"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/link_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/box"
+                    android:hint="MD-XXXX-XXXX-X"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapCharacters|textNoSuggestions"
+                    android:maxLength="30"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/main_blue"
+                    android:textColorHint="#5F6B76"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:labelFor="@id/link_pin"
+                    android:text="PIN"
+                    android:textColor="@color/main_blue"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/link_pin"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/box"
+                    android:hint="6 san"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="6"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/main_blue"
+                    android:textColorHint="#5F6B76"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:labelFor="@id/link_birth_date"
+                    android:text="Doglan güni"
+                    android:textColor="@color/main_blue"
+                    android:textSize="16sp" />
+
+                <EditText
+                    android:id="@+id/link_birth_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/box"
+                    android:digits="0123456789."
+                    android:hint="05.10.2010"
+                    android:importantForAutofill="no"
+                    android:inputType="date"
+                    android:maxLength="10"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/main_blue"
+                    android:textColorHint="#5F6B76"
+                    android:textSize="20sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/link_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="24dp"
+                    android:fontFamily="@font/lexend_semibold"
+                    android:text="Baglamak"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    app:backgroundTint="@color/main_blue"
+                    app:cornerRadius="10dp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/user_password"
+        style="@style/Widget.Medicine.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginHorizontal="12dp"
+        android:text="Paroly üýtgetmek"
+        android:textColor="@color/main_blue"
+        android:textSize="18sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/user_sign_out"
+        style="@style/Widget.Medicine.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="12dp"
+        android:text="Çykmak"
+        android:textColor="@color/main_blue"
+        android:textSize="18sp" />
+</LinearLayout>

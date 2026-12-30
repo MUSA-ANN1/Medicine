@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The same as in values/themes.xml, plus the opening screen that Android 12 brought. -->
+    <style name="Theme.Medicine.Start">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:windowSplashScreenBackground">@color/main_blue</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo_opening</item>
+        <item name="android:windowSplashScreenAnimationDuration">1000</item>
+        <item name="android:windowSplashScreenBehavior" tools:targetApi="33">icon_preferred</item>
+    </style>
+</resources>

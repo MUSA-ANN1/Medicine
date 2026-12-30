@@ -34,6 +34,7 @@ public class ManActivity extends AppCompatActivity {
     public void setCurrentFragment(Fragment fragment) {
         getSupportFragmentManager()
                 .beginTransaction()
+                .setCustomAnimations(R.anim.tab_in, R.anim.tab_out)
                 .replace(R.id.flFragment, fragment)
                 .commit();
     }

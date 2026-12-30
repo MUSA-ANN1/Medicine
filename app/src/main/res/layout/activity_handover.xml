@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/back_fragment"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/handover_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/lexend_semibold"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:text="Ýüklenýär..."
+        android:textColor="@color/main_blue"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/handover_address"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp"
+        android:textColor="@color/main_blue"
+        android:textSize="18sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/handover_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingVertical="8dp" />
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/handover_close"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginVertical="8dp"
+        android:fontFamily="@font/lexend_semibold"
+        android:text="Ýap"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        app:backgroundTint="@color/main_blue"
+        app:cornerRadius="10dp" />
+</LinearLayout>

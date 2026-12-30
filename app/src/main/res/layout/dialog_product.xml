@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/input_name"
+            android:text="Dermanyň ady"
+            android:textColor="@color/main_blue"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/input_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/main_blue"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:maxLength="100"
+            android:minHeight="48dp"
+            android:textColor="@color/black"
+            android:textSize="17sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/input_price"
+            android:text="Bahasy (TMT)"
+            android:textColor="@color/main_blue"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/input_price"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/main_blue"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:maxLength="10"
+            android:minHeight="48dp"
+            android:textColor="@color/black"
+            android:textSize="17sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/input_quantity"
+            android:text="Sany (0 = ýok)"
+            android:textColor="@color/main_blue"
+            android:textSize="14sp" />
+
+        <EditText
+            android:id="@+id/input_quantity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:backgroundTint="@color/main_blue"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="7"
+            android:minHeight="48dp"
+            android:textColor="@color/black"
+            android:textSize="17sp" />
+    </LinearLayout>
+</ScrollView>

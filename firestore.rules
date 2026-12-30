@@ -1,0 +1,298 @@
+rules_version = '2';
+
+// Paste into Firebase console > Firestore Database > Rules, then Publish.
+// Anything not allowed here is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isDoctor() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.get('doctor', false) == true;
+    }
+
+    function isPharmacy() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.get('pharmacy', false) == true;
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.get('admin', false) == true;
+    }
+
+    // Controls pharmacies and admins. Only set in the console, by account ID.
+    function isUltra() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.get('ultra', false) == true;
+    }
+
+    function isText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function isOwnNewRecord() {
+      return request.resource.data.doctorId == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // True for the account that was linked to this patient, see /links below.
+    function isLinked(address) {
+      return request.auth != null
+        && get(/databases/$(database)/documents/links/$(address)).data.uid == request.auth.uid;
+    }
+
+    // True for an hour after a pharmacy entered this patient's PIN, see /access below.
+    function hasAccess(address) {
+      return isPharmacy()
+        && request.time < get(/databases/$(database)/documents/access/$(address)/pharmacies/$(request.auth.uid)).data.at + duration.value(1, 'h');
+    }
+
+    // True if this account's last counted guess was right, see /tries below. A guess is used up
+    // after five minutes, so that a right one cannot be kept for later.
+    function pinIsRight(address, who) {
+      let guess = get(/databases/$(database)/documents/tries/$(address)/by/$(who)).data;
+      return guess.uid == request.auth.uid
+        && request.time < guess.at + duration.value(5, 'm')
+        && guess.pin == get(/databases/$(database)/documents/pins/$(address)).data.pin;
+    }
+
+    // Fields doctor, pharmacy, admin and ultra (true/false). The ultra admin controls pharmacies
+    // and admins; an admin controls the doctors they approved (adminId), and any without an admin.
+    // The ultra field can only be changed in the console.
+    match /roles/{uid} {
+      function isValidRole() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['doctor', 'pharmacy', 'admin', 'ultra', 'name', 'email', 'adminId'])
+          && data.get('doctor', false) is bool
+          && data.get('pharmacy', false) is bool
+          && data.get('admin', false) is bool
+          && data.get('name', '') is string
+          && data.get('email', '') is string;
+      }
+
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow read: if isUltra();
+      allow list: if isAdmin() && resource.data.doctor == true;
+
+      // The ultra admin may also release a removed admin's doctors by deleting their adminId.
+      allow create: if isUltra() && isValidRole()
+        && request.resource.data.keys().hasOnly(['pharmacy', 'admin', 'name', 'email']);
+      allow update: if isUltra() && isValidRole()
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['pharmacy', 'admin', 'name', 'email', 'adminId'])
+        && request.resource.data.get('adminId', '') in ['', resource.data.get('adminId', '')];
+
+      // An admin approves a doctor who asked for it, and becomes that doctor's admin.
+      function isApproval() {
+        return isValidRole()
+          && request.resource.data.doctor == true
+          && request.resource.data.adminId == request.auth.uid
+          && exists(/databases/$(database)/documents/requests/$(uid));
+      }
+      allow create: if isAdmin() && isApproval()
+        && request.resource.data.keys().hasOnly(['doctor', 'name', 'email', 'adminId']);
+      allow update: if isAdmin() && isApproval()
+        && resource.data.get('doctor', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['doctor', 'name', 'email', 'adminId']);
+
+      // An admin removes one of their own doctors.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['doctor'])
+        && request.resource.data.doctor == false
+        && resource.data.get('adminId', request.auth.uid) == request.auth.uid;
+    }
+
+    // An account asking to become a doctor. Deleted once an admin has decided.
+    match /requests/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if isAdmin();
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['role', 'name', 'email', 'createdAt'])
+        && request.resource.data.role == 'doctor'
+        && isText(request.resource.data.name, 100)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+    }
+
+    // One record per event, for the admin's counts. Holds no patient data, so that an admin does
+    // not need access to patients.
+    match /stats/{type}/events/{id} {
+      allow list: if isAdmin() || isUltra();
+      allow create: if type in ['patients', 'prescriptions'] && isDoctor() && isOwnEvent();
+      allow create: if type == 'given' && isPharmacy() && isOwnEvent();
+
+      function isOwnEvent() {
+        return request.resource.data.keys().hasOnly(['uid', 'at'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.at == request.time;
+      }
+    }
+
+    // Profile of the pharmacy account with this ID. Everyone signed in can find pharmacies.
+    match /pharmacies/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if isPharmacy() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'place', 'phone', 'updatedAt'])
+        && isText(request.resource.data.name, 100)
+        && isText(request.resource.data.place, 200)
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 30
+        && request.resource.data.updatedAt == request.time;
+      // Set when the ultra admin removes the pharmacy, which hides its products from searches.
+      allow update: if isUltra()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['closed'])
+        && request.resource.data.closed is bool;
+    }
+
+    // Everyone signed in can compare prices; a pharmacy can only change its own products.
+    match /products/{id} {
+      function isValidProduct() {
+        let data = request.resource.data;
+        return data.pharmacyId == request.auth.uid
+          && data.keys().hasOnly(['pharmacyId', 'name', 'nameLower', 'priceTenge',
+              'quantity', 'updatedAt'])
+          && isText(data.name, 100)
+          && isText(data.nameLower, 200)
+          && data.priceTenge is int && data.priceTenge > 0 && data.priceTenge <= 100000000
+          && data.quantity is int && data.quantity >= 0 && data.quantity <= 1000000
+          && data.updatedAt == request.time;
+      }
+
+      allow read: if request.auth != null;
+      allow create: if isPharmacy() && isValidProduct()
+        && exists(/databases/$(database)/documents/pharmacies/$(request.auth.uid));
+      allow update: if isPharmacy() && isValidProduct()
+        && resource.data.pharmacyId == request.auth.uid;
+      allow delete: if isPharmacy() && resource.data.pharmacyId == request.auth.uid;
+    }
+
+    // A patient's PIN. Nobody can read it, not even the patient; a forgotten PIN is replaced.
+    match /pins/{address} {
+      allow create, update: if (isDoctor() || isLinked(address))
+        && request.resource.data.keys().hasOnly(['pin', 'setAt'])
+        && request.resource.data.pin.matches('^[0-9]{6}$')
+        && request.resource.data.setAt == request.time
+        && existsAfter(/databases/$(database)/documents/patients/$(address));
+    }
+
+    // Guesses at a PIN. Every guess is saved and counted here before it can be used, whether it is
+    // right or not, and saving it does not tell which. After five, the next is refused for an hour.
+    // Pharmacies are counted one by one. Anyone can sign up as a patient, so those share one count
+    // per address ('link'). Not readable, because it can hold another account's right guess.
+    match /tries/{address}/by/{who} {
+      allow create, update: if request.auth != null
+        && (who == 'link' || (who == request.auth.uid && isPharmacy()))
+        && address.matches('^MD-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]$')
+        && request.resource.data.keys().hasOnly(['uid', 'pin', 'at', 'count'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.pin.matches('^[0-9]{6}$')
+        && request.resource.data.at == request.time
+        && isCounted();
+      // A right guess clears the count.
+      allow delete: if request.auth != null && pinIsRight(address, who);
+
+      function isCounted() {
+        let count = request.resource.data.count;
+        return (resource == null && count == 1)
+          || (resource != null && resource.data.count < 5 && count == resource.data.count + 1)
+          || (resource != null && request.time > resource.data.at + duration.value(1, 'h') && count == 1);
+      }
+    }
+
+    // Written by a pharmacy that entered the right PIN; opens the patient to it for an hour.
+    match /access/{address}/pharmacies/{uid} {
+      allow create, update: if isPharmacy() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['at'])
+        && request.resource.data.at == request.time
+        && pinIsRight(address, uid);
+    }
+
+    // The part of a patient that a pharmacy may see: only the name. Saved together with the PIN.
+    match /cards/{address} {
+      allow get: if hasAccess(address);
+      allow create, update: if (isDoctor() || isLinked(address))
+        && request.resource.data.keys().hasOnly(['fullName'])
+        && request.resource.data.fullName == getAfter(/databases/$(database)/documents/patients/$(address)).data.fullName;
+    }
+
+    // Links one account to a patient. The PIN and birth date must match, and since links can only be
+    // created, the first account to link an address keeps it until an admin removes the link.
+    match /links/{address} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow get, delete: if isAdmin();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'birthDate', 'linkedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.linkedAt == request.time
+        && pinIsRight(address, 'link')
+        && request.resource.data.birthDate == get(/databases/$(database)/documents/patients/$(address)).data.birthDate;
+    }
+
+    match /patients/{address} {
+      // Doctors can open a patient by address, and list only their own patients. Pharmacies see
+      // /cards instead.
+      allow get: if isDoctor();
+      allow get: if isLinked(address);
+      allow list: if isDoctor() && resource.data.doctorId == request.auth.uid;
+      allow create: if isDoctor() && isOwnNewRecord()
+        && address.matches('^MD-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]$')
+        && request.resource.data.keys().hasOnly(['fullName', 'birthDate', 'province',
+            'city', 'gender', 'doctorId', 'createdAt'])
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 200
+        && request.resource.data.birthDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.province is string
+        && request.resource.data.city is string
+        && request.resource.data.gender in ['male', 'female'];
+
+      // Kept inside the patient, so a history can only be read by someone who has the address.
+      match /prescriptions/{id} {
+        allow read: if isDoctor();
+        allow read: if isLinked(address);
+        // Finished prescriptions are the patient's history, which a pharmacy does not need.
+        allow read: if resource.data.status == 'active' && hasAccess(address);
+        allow update: if hasAccess(address) && isHandover();
+        allow create: if isDoctor() && isOwnNewRecord()
+          && existsAfter(/databases/$(database)/documents/patients/$(address))
+          && request.resource.data.keys().hasOnly(['doctorId', 'createdAt', 'status', 'items'])
+          && request.resource.data.status == 'active'
+          && request.resource.data.items is list
+          && request.resource.data.items.size() > 0
+          && request.resource.data.items.size() <= 50;
+
+        // Adds one position to givenItems, together with its record in /given, and closes the
+        // prescription with the last one.
+        function isHandover() {
+          let before = resource.data.get('givenItems', []);
+          let after = request.resource.data.givenItems;
+          let item = after[before.size()];
+          return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['givenItems', 'status'])
+            && after == before.concat([item])
+            && request.resource.data.status == (after.size() == resource.data.items.size() ? 'done' : 'active')
+            && !exists(/databases/$(database)/documents/patients/$(address)/given/$(id + '_' + string(item)))
+            && existsAfter(/databases/$(database)/documents/patients/$(address)/given/$(id + '_' + string(item)));
+        }
+      }
+
+      // One record per medicine handed over. The ID is prescription + position in its list, and
+      // records can only be created, so the same medicine cannot be given twice.
+      match /given/{id} {
+        allow read: if isDoctor();
+        allow read: if isLinked(address);
+        allow create: if hasAccess(address)
+          && request.resource.data.keys().hasOnly(['prescriptionId', 'item', 'pharmacyId',
+              'pharmacyName', 'givenAt'])
+          && request.resource.data.prescriptionId is string
+          && request.resource.data.item is int
+          && request.resource.data.item >= 0
+          && id == request.resource.data.prescriptionId + '_' + string(request.resource.data.item)
+          && request.resource.data.item < get(/databases/$(database)/documents/patients/$(address)/prescriptions/$(request.resource.data.prescriptionId)).data.items.size()
+          && request.resource.data.item in getAfter(/databases/$(database)/documents/patients/$(address)/prescriptions/$(request.resource.data.prescriptionId)).data.givenItems
+          && request.resource.data.pharmacyId == request.auth.uid
+          && request.resource.data.pharmacyName == get(/databases/$(database)/documents/pharmacies/$(request.auth.uid)).data.name
+          && request.resource.data.givenAt == request.time;
+      }
+    }
+  }
+}

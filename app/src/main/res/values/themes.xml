@@ -22,9 +22,58 @@
         <item name="colorPrimary">@color/card_blue</item>
         <item name="colorPrimaryDark">@color/main_blue</item>
         <item name="colorAccent">@color/back_blue</item>
+        <item name="materialButtonStyle">@style/Widget.Medicine.Button</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Medicine.Page</item>
     </style>
 
-    <style name="Theme.Medicine" parent="Base.Theme.Medicine" />
+    <style name="Theme.Medicine" parent="Base.Theme.Medicine.Type" />
+
+    <style name="Widget.Medicine.Button" parent="Widget.Material3.Button">
+        <item name="android:stateListAnimator">@animator/press</item>
+    </style>
+
+    <style name="Widget.Medicine.TextButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:stateListAnimator">@animator/press</item>
+    </style>
+
+    <style name="Widget.Medicine.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/tint_blue</item>
+    </style>
+
+    <!-- A new screen comes in from the right and leaves the same way. -->
+    <style name="Animation.Medicine.Page" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/push_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/push_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/pop_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/pop_out</item>
+    </style>
+
+    <!-- The login sheet, with the first page visible behind it. SheetLayout moves it. -->
+    <style name="Theme.Medicine.Sheet">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Medicine.None</item>
+    </style>
+
+    <style name="Animation.Medicine.None" parent="">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+    </style>
+
+    <style name="Theme.Medicine.Start">
+        <!-- Seen around the first page while it is behind the login sheet. -->
+        <item name="android:windowBackground">@color/ink</item>
+    </style>
+
+    <!-- Always light, like the screens. The app's colorPrimary is too pale for button text. -->
+    <style name="ThemeOverlay.Medicine.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/main_blue</item>
+        <item name="colorSurfaceContainerHigh">@color/white</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="colorOnSurfaceVariant">#46525C</item>
+    </style>
     <!-- Make sure your app's main theme is defined, e.g.: -->
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Or Theme.AppCompat.Light, etc. -->

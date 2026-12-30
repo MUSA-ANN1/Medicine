@@ -17,6 +17,8 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.util.Date;
+
 public class AddFragment extends Fragment {
 
     @SuppressLint({"MissingInflatedId", "LocalSuppress"})
@@ -93,29 +95,26 @@ public class AddFragment extends Fragment {
         button.setOnClickListener(v -> {
             String err = "Maglumatlary dolduryň!";
                                                    /***************************/
-            if (yer.getText().toString().isEmpty() && !MainActivity.developer_b) {
+            String[] place = PatientForm.splitPlace(yer.getText().toString());
+            String birthDate = PatientForm.toIsoDate(doglan.getText().toString(), new Date());
+            boolean incomplete = ady.getText().toString().trim().isEmpty()
+                    || familiya.getText().toString().trim().isEmpty()
+                    || place == null
+                    || (!checkBoxa.isChecked() && !checkBoxe.isChecked());
+            if (incomplete) {
                 Toast.makeText(getContext(), err, Toast.LENGTH_SHORT).show();
+            } else if (birthDate == null) {
+                Toast.makeText(getContext(), "Doglan senesi nädogry! (gg.aa.ýýýý)", Toast.LENGTH_SHORT).show();
             } else {
                 /******************************************************/
-                if (MainActivity.developer_b) {
-                    DermanFragment.ady = "Musa Annagulyyew Tuwakowic";
-                    DermanFragment.doglan = "05.10.2010";
-                    DermanFragment.welayat = "Balkan";
-                    DermanFragment.saher = "Balakanabat";
-                } else {
-                    String afa = ady.getText().toString()+" "
-                            +familiya.getText().toString()+" "
-                            +ata_ady.getText().toString();
-                    String[] ws = yer.getText().toString().split("\\s+");
-                    String welayat = ws[0];
-                    String saher = ws[1];
-                    String dog = doglan.getText().toString();
+                String afa = ady.getText().toString().trim() + " "
+                        + familiya.getText().toString().trim() + " "
+                        + ata_ady.getText().toString().trim();
 
-                    DermanFragment.ady = afa;
-                    DermanFragment.doglan = dog;
-                    DermanFragment.welayat = welayat;
-                    DermanFragment.saher = saher;
-                }
+                DermanFragment.ady = afa.trim();
+                DermanFragment.doglan = birthDate;
+                DermanFragment.welayat = place[0];
+                DermanFragment.saher = place[1];
 
                 if (checkBoxa.isChecked()) {
                     DermanFragment.jyns = "A";
@@ -123,8 +122,7 @@ public class AddFragment extends Fragment {
                     DermanFragment.jyns = "E";
                 }
 
-                requireActivity().getSupportFragmentManager()
-                        .beginTransaction()
+                Motion.push(requireActivity().getSupportFragmentManager().beginTransaction())
                         .replace(R.id.flFragment, new DermanFragment())
                         .addToBackStack(null)
                         .commit();

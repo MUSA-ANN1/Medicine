@@ -17,11 +17,10 @@
         android:orientation="vertical">
 
         <ImageView
-            app:tint="@color/main_blue"
             android:layout_width="match_parent"
             android:layout_height="150dp"
-            android:rotation="180"
-            android:src="@drawable/tegelek" />
+            android:importantForAccessibility="no"
+            android:background="@drawable/header" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -36,12 +35,13 @@
                 android:src="@drawable/profile_dr" />
 
             <TextView
-                android:fontFamily="@font/framd"
+                android:id="@+id/profile_name"
+                android:fontFamily="@font/lexend_semibold"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:textSize="20dp"
-                android:text="Dr. Maksat"
+                android:text="Lukman"
                 android:gravity="center"
                 android:textColor="@color/main_blue"
                 android:layout_marginBottom="15dp"/>
@@ -56,6 +56,7 @@
                 android:foreground="@drawable/dort">
 
                 <LinearLayout
+                    android:id="@+id/change_password"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_margin="5dp"
@@ -67,16 +68,16 @@
                         android:layout_height="25dp"
                         android:layout_gravity="center|left"
                         android:layout_marginStart="10dp"
-                        android:src="@drawable/profile" />
+                        android:src="@drawable/lock" />
 
                     <TextView
-                        android:fontFamily="@font/framd"
+                        android:fontFamily="@font/lexend_semibold"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:layout_gravity="center|left"
                         android:layout_marginStart="7.6dp"
                         android:gravity="center"
-                        android:text="Profili redaktirlemek"
+                        android:text="Paroly üýtgetmek"
                         android:textColor="@color/main_blue"
                         android:textSize="18dp" />
 
@@ -121,7 +122,7 @@
                         android:src="@drawable/dil" />
 
                     <TextView
-                        android:fontFamily="@font/framd"
+                        android:fontFamily="@font/lexend_semibold"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:layout_gravity="center|left"
@@ -173,7 +174,7 @@
                         android:src="@drawable/history" />
 
                     <TextView
-                        android:fontFamily="@font/framd"
+                        android:fontFamily="@font/lexend_semibold"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:layout_gravity="center|left"
@@ -225,7 +226,7 @@
                         android:src="@drawable/about_us_l" />
 
                     <TextView
-                        android:fontFamily="@font/framd"
+                        android:fontFamily="@font/lexend_semibold"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:layout_gravity="center|left"
@@ -276,7 +277,7 @@
                         android:src="@drawable/log_out" />
 
                     <TextView
-                        android:fontFamily="@font/framd"
+                        android:fontFamily="@font/lexend_semibold"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:layout_gravity="center|left"
@@ -314,7 +315,7 @@
                         android:src="@drawable/delete_ac" />
 
                     <TextView
-                        android:fontFamily="@font/framd"
+                        android:fontFamily="@font/lexend_semibold"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:layout_gravity="center|left"
@@ -344,7 +345,7 @@
             android:layout_height="79dp"
             android:layout_gravity="bottom|left"
             android:layout_weight="1"
-            android:fontFamily="@font/framd"
+            android:fontFamily="@font/lexend_semibold"
             android:gravity="left|center"
             android:paddingStart="25dp"
             android:paddingBottom="10dp"

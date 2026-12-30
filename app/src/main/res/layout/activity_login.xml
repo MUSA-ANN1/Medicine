@@ -1,324 +1,255 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.medicine.medicine.SheetLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/main_blue"
+    android:contentDescription="Ýap"
     tools:context=".login">
 
-    <ImageView
-        android:id="@+id/imageView2"
+    <!-- Reaches below the screen, so that nothing shows under it when it is pulled up. -->
+    <LinearLayout
+        android:id="@+id/login_sheet"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="80dp"
-        android:src="@drawable/tegelek"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0" />
+        android:layout_marginBottom="-48dp"
+        android:background="@drawable/sheet"
+        android:clickable="true"
+        android:importantForAccessibility="no"
+        android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Hoş geldiňiz!"
-        android:textColor="@color/main_blue"
-        android:textSize="37dp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.176" />
+        <View
+            android:layout_width="44dp"
+            android:layout_height="5dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/grabber" />
 
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="242dp"
-        android:layout_height="41dp"
-        android:gravity="center"
-        android:text="Dowam etmek üçin login parolyňyzy giriziň!"
-        android:textColor="@color/main_blue"
-        android:textSize="15dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.236" />
-
-    <!--<TextView
-        android:id="@+id/textView4"
-        android:layout_width="330dp"
-        android:layout_height="41dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginBottom="7dp"
-        android:gravity="center|left|bottom"
-        android:text="Email"
-        android:textColor="@color/main_blue"
-        android:textSize="20dp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.352" />-->
-
-    <!--<androidx.cardview.widget.CardView
-        android:layout_width="336dp"
-        android:layout_height="54dp"
-        android:backgroundTint="@color/card_blue"
-        app:cardCornerRadius="15dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.41">-->
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/TextInputLayout2"
-        app:startIconDrawable="@drawable/email_logo_x"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:layout_width="336dp"
-        android:layout_height="60dp"
-        android:backgroundTint="@color/black"
-        android:hint="Email"
-        android:textColorHint="@color/text_grey"
-        app:boxBackgroundColor="@color/card_blue"
-        app:boxCornerRadiusBottomEnd="15dp"
-        app:boxCornerRadiusBottomStart="15dp"
-        app:boxCornerRadiusTopEnd="15dp"
-        app:boxCornerRadiusTopStart="15dp"
-        app:boxStrokeColor="@color/main_blue"
-        app:counterTextColor="@color/main_blue"
-        app:helperTextTextColor="@color/main_blue"
-        app:hintTextColor="@color/main_blue"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.41"
-        app:placeholderTextColor="@color/main_blue"
-        app:prefixTextColor="@color/main_blue"
-        app:startIconTint="@color/text_grey"
-        app:suffixTextColor="@color/main_blue">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:fontFamily="@font/framd"
-            android:paddingStart="48dp"
-            android:id="@+id/emailEditText"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:inputType="textEmailAddress"
-            android:textColor="@color/main_blue" />
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <!--<LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal">
-
-        <ImageView
-            android:id="@+id/imageView3"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:layout_gravity="center"
-            android:layout_margin="15dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.261"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.816"
-            android:src="@drawable/email_logo" />
-
-        <EditText
-            android:id="@+id/editTextTextEmailAddress"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_gravity="center"
-            android:background="@null"
-            android:ems="10"
-            android:gravity="center|left"
-            android:hint="email@gmail.com"
-            android:inputType="textEmailAddress"
-            android:textColor="@color/black"
-            android:textColorHint="@color/text_grey"
-            android:textSize="15dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-    </LinearLayout>
-</androidx.cardview.widget.CardView>-->
-
-    <!--    <androidx.cardview.widget.CardView
-        android:layout_width="336dp"
-        android:layout_height="54dp"
-        android:backgroundTint="@color/card_blue"
-        app:cardCornerRadius="15dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.529">
-
+        <!-- Stays in place, so that it can be reached with the keyboard open. -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp">
+
+            <ImageButton
+                android:id="@+id/login_close"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/circle_white"
+                android:contentDescription="Ýap"
+                android:src="@drawable/close"
+                android:stateListAnimator="@animator/press" />
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityHeading="true"
+                android:fontFamily="@font/lexend_semibold"
+                android:gravity="center"
+                android:text="Hoş geldiňiz!"
+                android:textColor="@color/ink"
+                android:textSize="20sp" />
+
+            <ImageButton
+                android:id="@+id/login_confirm"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/circle_confirm"
+                android:contentDescription="Girmek"
+                android:onClick="acyl"
+                android:src="@drawable/check"
+                android:stateListAnimator="@animator/press"
+                app:tint="@color/confirm_icon" />
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:overScrollMode="never"
+            android:tag="sheet_scroll">
 
             <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:orientation="horizontal">
+                android:id="@+id/login_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="16dp">
 
                 <ImageView
-                    android:id="@+id/imageView4"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:layout_gravity="center"
-                    android:layout_margin="15dp"
-                    android:src="@drawable/lock"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.261"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintVertical_bias="0.816" />
+                    android:id="@+id/login_icon"
+                    android:layout_width="116dp"
+                    android:layout_height="116dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/avatar"
+                    android:importantForAccessibility="no"
+                    android:padding="28dp"
+                    android:src="@drawable/profile"
+                    app:tint="@color/white" />
 
-                <EditText
-                    android:id="@+id/editTextTextPassword"
-                    android:layout_width="220dp"
-                    android:layout_height="54dp"
-                    android:layout_gravity="center"
-                    android:background="@null"
-                    android:ems="10"
-                    android:gravity="center|left"
-                    android:hint="* * * * * * * * * * * *"
-                    android:inputType="textPassword"
-                    android:textColor="@color/black"
-                    android:textColorHint="@color/text_grey"
-                    android:textSize="15dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                <TextView
+                    android:id="@+id/textView3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="20dp"
+                    android:gravity="center"
+                    android:text="Dowam etmek üçin emailiňizi we parolyňyzy giriziň."
+                    android:textColor="@color/ink_soft"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/group"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="4dp">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/TextInputLayout2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundMode="none"
+                    app:hintEnabled="false"
+                    app:startIconDrawable="@drawable/email_logo_x"
+                    app:startIconTint="@color/text_grey">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/emailEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:background="@null"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:gravity="center_vertical"
+                        android:hint="Email"
+                        android:imeOptions="actionNext"
+                        android:inputType="textEmailAddress"
+                        android:paddingVertical="0dp"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/text_grey"
+                        android:textSize="18sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="48dp"
+                        android:background="#E3E9EE" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/TextInputLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundMode="none"
+                    app:endIconDrawable="@drawable/goz_toggle"
+                    app:endIconMode="password_toggle"
+                    app:endIconTint="@color/text_grey"
+                    app:hintEnabled="false"
+                    app:startIconDrawable="@drawable/lock_x"
+                    app:startIconTint="@color/text_grey">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/passEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:background="@null"
+                        android:fontFamily="@font/lexend_semibold"
+                        android:gravity="center_vertical"
+                        android:hint="Parol"
+                        android:imeOptions="actionDone"
+                        android:inputType="textPassword"
+                        android:paddingVertical="0dp"
+                        android:textColor="@color/ink"
+                        android:textColorHint="@color/text_grey"
+                        android:textSize="18sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/checkBox_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/group"
+                    android:paddingHorizontal="12dp">
+
+                    <com.google.android.material.checkbox.MaterialCheckBox
+                        android:id="@+id/checkBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="0dp"
+                        android:text="Administrator"
+                        android:textColor="@color/ink"
+                        android:textSize="17sp"
+                        app:buttonIconTint="@color/white"
+                        app:buttonTint="@color/main_blue" />
+                </FrameLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/lexend_semibold"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:onClick="acyl"
+                    android:text="Girmek"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    app:backgroundTint="@color/main_blue"
+                    app:cornerRadius="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sign_up"
+                style="@style/Widget.Medicine.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="12dp"
+                android:gravity="start|center_vertical"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:onClick="signUp"
+                android:paddingHorizontal="18dp"
+                android:text="Täze hasap açmak"
+                android:textColor="@color/ink"
+                android:textSize="17sp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/gosh"
+                app:iconPadding="14dp"
+                app:iconSize="24dp"
+                app:iconTint="#2E9E57" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/forgot_password"
+                style="@style/Widget.Medicine.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="12dp"
+                android:gravity="start|center_vertical"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="18dp"
+                android:text="Paroly unutdym"
+                android:textColor="@color/ink"
+                android:textSize="17sp"
+                app:backgroundTint="@color/white"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/lock_square"
+                app:iconPadding="12dp"
+                app:iconSize="27dp"
+                app:iconTint="@color/main_blue" />
             </LinearLayout>
-
-            <ImageView
-                android:id="@+id/imageView5"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:layout_gravity="center|right"
-                android:layout_margin="5dp"
-                android:onClick="goz"
-                android:src="@drawable/goz_y" />
-
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
-
-    <TextView
-        android:id="@+id/textView5"
-        android:layout_width="336dp"
-        android:layout_height="41dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginBottom="7dp"
-        android:gravity="center|left|bottom"
-        android:text="Parol"
-        android:textColor="@color/main_blue"
-        android:textSize="20dp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.47" />-->
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/TextInputLayout"
-        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-        android:layout_width="336dp"
-        android:layout_height="60dp"
-        android:backgroundTint="@color/black"
-        android:hint="Parol"
-        android:textColorHint="@color/text_grey"
-        app:boxBackgroundColor="@color/card_blue"
-        app:boxCornerRadiusBottomEnd="15dp"
-        app:boxCornerRadiusBottomStart="15dp"
-        app:boxCornerRadiusTopEnd="15dp"
-        app:boxCornerRadiusTopStart="15dp"
-        app:boxStrokeColor="@color/main_blue"
-        app:counterTextColor="@color/main_blue"
-        app:helperTextTextColor="@color/main_blue"
-        app:hintTextColor="@color/main_blue"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.499"
-        app:placeholderTextColor="@color/main_blue"
-        app:prefixTextColor="@color/main_blue"
-        app:startIconDrawable="@drawable/lock_x"
-        app:startIconTint="@color/text_grey"
-        app:suffixTextColor="@color/main_blue"
-        app:endIconDrawable="@drawable/goz_a_x"
-        app:endIconTint="@color/text_grey">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/passEditText"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fontFamily="@font/framd"
-            android:inputType="textPassword"
-            android:paddingStart="48dp"
-            android:textColor="@color/main_blue" />
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <com.google.android.material.checkbox.MaterialCheckBox
-        android:id="@+id/checkBox"
-        android:layout_width="165dp"
-        android:layout_height="39dp"
-        android:checked="false"
-        android:text="Administrator"
-        android:textColor="@color/main_blue"
-        android:textStyle="bold"
-        app:buttonIconTint="@color/white"
-        app:buttonTint="@color/main_blue"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.15"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.585" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/button"
-        android:layout_width="336dp"
-        android:layout_height="wrap_content"
-        android:onClick="acyl"
-        android:text="Tassyklamak"
-        android:textColor="@color/white"
-        android:textSize="25dp"
-        app:backgroundTint="@color/main_blue"
-        app:cornerRadius="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.688" />
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</com.medicine.medicine.SheetLayout>

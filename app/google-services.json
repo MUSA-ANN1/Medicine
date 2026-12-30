@@ -1,14 +1,13 @@
 {
   "project_info": {
-    "project_number": "821214529730",
-    "firebase_url": "https://taslama-66736-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "project_id": "taslama-66736",
-    "storage_bucket": "taslama-66736.firebasestorage.app"
+    "project_number": "1087248953159",
+    "project_id": "esaglyk",
+    "storage_bucket": "esaglyk.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:821214529730:android:b233cdb0bc7088d03a935b",
+        "mobilesdk_app_id": "1:1087248953159:android:d74518c2716755361c6662",
         "android_client_info": {
           "package_name": "com.medicine.medicine"
         }
@@ -16,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB8JeHQYr8BLpZemipHz-Tbvg2eov6BYMs"
+          "current_key": "AIzaSyBHCJHFPdb4tJo9E9_D2q-LxcAI4ltIQNo"
         }
       ],
       "services": {

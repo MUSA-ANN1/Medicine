@@ -19,13 +19,15 @@ public class ProfileFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.fragment_profile, container, false);
 
+        v.findViewById(R.id.change_password).setOnClickListener(
+                view -> Passwords.change(requireActivity()));
+
         LinearLayout l_about = v.findViewById(R.id.about_us);
 
         l_about.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                requireActivity().getSupportFragmentManager()
-                        .beginTransaction()
+                Motion.push(requireActivity().getSupportFragmentManager().beginTransaction())
                         .replace(R.id.flFragment, new About_usFragment())
                         .addToBackStack(null)
                         .commit();
@@ -37,8 +39,7 @@ public class ProfileFragment extends Fragment {
         l_history.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                requireActivity().getSupportFragmentManager()
-                        .beginTransaction()
+                Motion.push(requireActivity().getSupportFragmentManager().beginTransaction())
                         .replace(R.id.flFragment, new HistoryFragment())
                         .addToBackStack(null)
                         .commit();
@@ -46,5 +47,11 @@ public class ProfileFragment extends Fragment {
         });
 
         return v;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        PrescriptionStore.showOwnName(this, R.id.profile_name, "%s");
     }
 }

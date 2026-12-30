@@ -19,9 +19,8 @@
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="150dp"
-            android:src="@drawable/tegelek"
-            android:rotation="180"
-            app:tint="@color/main_blue" />
+            android:importantForAccessibility="no"
+            android:background="@drawable/header" />
 
         <LinearLayout
             android:layout_margin="15dp"
@@ -65,7 +64,7 @@
                             android:textSize="20dp"
                             android:gravity="center|left"
                             android:hint="Gözle"
-                            android:fontFamily="@font/framd"
+                            android:fontFamily="@font/lexend_semibold"
                             android:inputType="text"
                             android:textColor="@color/main_blue"
                             android:textColorHint="@color/text_grey" />
@@ -96,7 +95,7 @@
 
             <TextView
                 android:id="@+id/onkimagtxt"
-                android:fontFamily="@font/framd"
+                android:fontFamily="@font/lexend_semibold"
                 android:layout_margin="7dp"
                 android:layout_width="match_parent"
                 android:layout_height="25dp"
@@ -135,7 +134,7 @@
             android:layout_width="wrap_content"
             android:layout_height="79dp"
             android:layout_gravity="bottom"
-            android:fontFamily="@font/framd"
+            android:fontFamily="@font/lexend_semibold"
             android:gravity="left|center"
             android:text="Hassalar"
             android:textColor="@color/text"

@@ -25,9 +25,11 @@
         <item name="colorPrimary">@color/card_blue</item>
         <item name="colorPrimaryDark">@color/main_blue</item>
         <item name="colorAccent">@color/back_blue</item>
+        <item name="materialButtonStyle">@style/Widget.Medicine.Button</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Medicine.Page</item>
     </style>
 
-    <style name="Theme.Medicine" parent="Base.Theme.Medicine" />
+    <style name="Theme.Medicine" parent="Base.Theme.Medicine.Type" />
 
     <!-- Make sure your app's main theme is defined, e.g.: -->
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One font for the whole app: Lexend SemiBold (SIL Open Font License 1.1). -->
+<resources>
+    <style name="Base.Theme.Medicine.Type">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Medicine.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Medicine.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Medicine.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Medicine.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Medicine.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Medicine.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Medicine.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Medicine.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Medicine.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Medicine.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Medicine.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Medicine.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Medicine.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Medicine.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Medicine.LabelSmall</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+
+    <style name="TextAppearance.Medicine.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/lexend_semibold</item>
+        <item name="android:fontFamily">@font/lexend_semibold</item>
+    </style>
+</resources>
