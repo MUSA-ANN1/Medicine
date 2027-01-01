@@ -82,8 +82,7 @@ With `python3 tools/local_firebase.py` running, the screen tests on an emulator 
 
 ## Team
 
-**TrioWeb**
+**Contributors**
 
-- Musa Annagulyýew: app
-- Suraý Annagulyýewa: design
-- Ysmaýyl Mämmetgeldiýew: database
+- Musa Annagulyýew: developer
+- Suraý Annagulyýewa: designer
