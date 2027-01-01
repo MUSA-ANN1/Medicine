@@ -52,6 +52,21 @@ final class Product {
                 : String.format(Locale.ROOT, "%d.%02d", tenge / 100, tenge % 100);
     }
 
+    /** What is left after giving some away; never below zero. */
+    int quantityAfter(int given) {
+        return Math.max(0, quantity - given);
+    }
+
+    /**
+     * True if this really is the prescribed medicine: "Aspirin" is also "Aspirin 500 mg", but
+     * "Aspirin 100" is not.
+     */
+    boolean isMedicine(String medicine) {
+        String wanted = medicine.trim().toLowerCase(Locale.ROOT);
+        String own = name.trim().toLowerCase(Locale.ROOT);
+        return own.equals(wanted) || own.startsWith(wanted + " ");
+    }
+
     boolean matches(String search) {
         return name.toLowerCase(Locale.ROOT).contains(search.trim().toLowerCase(Locale.ROOT));
     }

@@ -50,6 +50,7 @@ public class PharmacyActivity extends AppCompatActivity implements ProductAdapte
         }
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_pharmacy);
+        Session.check(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.ime());
@@ -100,10 +101,7 @@ public class PharmacyActivity extends AppCompatActivity implements ProductAdapte
             }
         });
         findViewById(R.id.pharmacy_password).setOnClickListener(v -> Passwords.change(this));
-        findViewById(R.id.pharmacy_sign_out).setOnClickListener(v -> {
-            FirebaseAuth.getInstance().signOut();
-            finish();
-        });
+        findViewById(R.id.pharmacy_sign_out).setOnClickListener(v -> Session.signOut(this));
     }
 
     @Override

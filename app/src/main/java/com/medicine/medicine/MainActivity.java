@@ -21,6 +21,7 @@ import java.lang.ref.WeakReference;
 public class MainActivity extends AppCompatActivity {
     private static final float BEHIND_SCALE = 0.07f;
     private static final int BEHIND_RADIUS_DP = 28;
+    private static final int NO_LOGO_MS = 2500;
 
     /** The first page while it exists, so that it can move back behind the login sheet. */
     private static WeakReference<View> page = new WeakReference<>(null);
@@ -31,6 +32,11 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         // White icons, because the top of the page is blue.
         EdgeToEdge.enable(this, SystemBarStyle.dark(0), SystemBarStyle.light(0, 0x66000000));
+        Role role = Session.role(this);
+        if (role != null) {
+            continueAs(role);
+            return;
+        }
         setContentView(R.layout.activity_main);
         View main = findViewById(R.id.main);
         page = new WeakReference<>(main);
@@ -58,6 +64,26 @@ public class MainActivity extends AppCompatActivity {
             } else if (Motion.isOn(this)) {
                 buildLogo();
             }
+        }
+    }
+
+    /** Someone is still logged in, so their own screen follows straight after the logo. */
+    private void continueAs(Role role) {
+        View blue = new View(this);
+        blue.setBackgroundResource(R.color.main_blue);
+        setContentView(blue);
+        Runnable open = () -> {
+            if (!isFinishing()) {
+                Session.open(this, role);
+                finish();
+            }
+        };
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            Opening.finishLogoThen(this, open);
+            // In case Android shows no opening screen this time.
+            blue.postDelayed(open, NO_LOGO_MS);
+        } else {
+            open.run();
         }
     }
 

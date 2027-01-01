@@ -255,11 +255,26 @@ service cloud.firestore {
         allow update: if hasAccess(address) && isHandover();
         allow create: if isDoctor() && isOwnNewRecord()
           && existsAfter(/databases/$(database)/documents/patients/$(address))
-          && request.resource.data.keys().hasOnly(['doctorId', 'createdAt', 'status', 'items'])
+          && request.resource.data.keys().hasOnly(['doctorId', 'doctorName', 'createdAt', 'status', 'items'])
+          && isOwnName(request.resource.data.get('doctorName', ''))
           && request.resource.data.status == 'active'
           && request.resource.data.items is list
           && request.resource.data.items.size() > 0
           && request.resource.data.items.size() <= 50;
+
+        // A doctor may take back an own prescription until a pharmacy has given something from it.
+        allow update: if isDoctor()
+          && resource.data.doctorId == request.auth.uid
+          && resource.data.status == 'active'
+          && resource.data.get('givenItems', []).size() == 0
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'cancelled';
+
+        // Patients see who wrote it, so it must be the name the doctor was approved with.
+        function isOwnName(name) {
+          return name == ''
+            || name == get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.get('name', '');
+        }
 
         // Adds one position to givenItems, together with its record in /given, and closes the
         // prescription with the last one.
@@ -267,7 +282,8 @@ service cloud.firestore {
           let before = resource.data.get('givenItems', []);
           let after = request.resource.data.givenItems;
           let item = after[before.size()];
-          return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['givenItems', 'status'])
+          return resource.data.status == 'active'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['givenItems', 'status'])
             && after == before.concat([item])
             && request.resource.data.status == (after.size() == resource.data.items.size() ? 'done' : 'active')
             && !exists(/databases/$(database)/documents/patients/$(address)/given/$(id + '_' + string(item)))

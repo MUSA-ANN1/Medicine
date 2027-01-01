@@ -205,6 +205,7 @@ final class PrescriptionStore {
                 throw new FirebaseFirestoreException("Address is taken",
                         FirebaseFirestoreException.Code.ALREADY_EXISTS);
             }
+            addDoctorName(transaction, prescription);
             transaction.set(patientRef, patientData);
             setPin(transaction, address, patient.get("fullName"), pin);
             transaction.set(prescriptionRef, prescription);
@@ -219,8 +220,28 @@ final class PrescriptionStore {
         Map<String, Object> prescription = prescriptionData(medicines);
         DocumentReference ref = patient(address).collection("prescriptions").document();
         return db().runTransaction(transaction -> {
+            addDoctorName(transaction, prescription);
             transaction.set(ref, prescription);
             AdminStore.count(transaction, AdminStore.PRESCRIPTIONS);
+            return null;
+        });
+    }
+
+    /** The name the doctor was approved with, so that patients see who wrote the prescription. */
+    private static void addDoctorName(Transaction transaction, Map<String, Object> prescription)
+            throws FirebaseFirestoreException {
+        String name = transaction.get(ownRole()).getString("name");
+        if (name != null && !name.isEmpty()) {
+            prescription.put("doctorName", name);
+        }
+    }
+
+    /** Takes back an own prescription. The server refuses it once something was given. */
+    static Task<Void> cancel(String address, String prescriptionId) {
+        DocumentReference ref =
+                patient(address).collection("prescriptions").document(prescriptionId);
+        return db().runTransaction(transaction -> {
+            transaction.update(ref, "status", Prescription.CANCELLED);
             return null;
         });
     }
@@ -258,8 +279,11 @@ final class PrescriptionStore {
      * Records that the signed-in pharmacy handed over one medicine. Fails with ALREADY_EXISTS if
      * any pharmacy has given it before, even if both press the button at the same moment. The
      * prescription itself also lists what was given, because pharmacies cannot read the records.
+     * If a product is named, the quantity is taken from the pharmacy's stock in the same step.
      */
-    static Task<Void> give(String address, String prescriptionId, int item) {
+    static Task<Void> give(String address, String prescriptionId, Medicine medicine,
+                           String productId) {
+        int item = medicine.index;
         DocumentReference ref = patient(address).collection("given")
                 .document(Prescription.givenId(prescriptionId, item));
         DocumentReference prescriptionRef =
@@ -280,6 +304,14 @@ final class PrescriptionStore {
             given.add(item);
             boolean finished = given.size() == ((List<?>) prescription.get("items")).size();
             data.put("pharmacyName", transaction.get(pharmacyRef).getString("name"));
+            // Read here, because another sale may have changed the stock meanwhile.
+            DocumentSnapshot product = productId == null ? null
+                    : transaction.get(PharmacyStore.product(productId));
+            if (product != null && product.exists()) {
+                transaction.update(product.getReference(),
+                        "quantity", PharmacyStore.toProduct(product).quantityAfter(medicine.quantity),
+                        "updatedAt", FieldValue.serverTimestamp());
+            }
             transaction.set(ref, data);
             transaction.update(prescriptionRef, "givenItems", given,
                     "status", finished ? "done" : "active");
@@ -294,6 +326,9 @@ final class PrescriptionStore {
             Map<String, Object> item = new HashMap<>();
             item.put("name", medicine.name);
             item.put("quantity", medicine.quantity);
+            if (!medicine.note.isEmpty()) {
+                item.put("note", medicine.note);
+            }
             items.add(item);
         }
         Map<String, Object> data = new HashMap<>();

@@ -35,6 +35,6 @@ public class HomeFragment extends PatientListFragment {
 
     /** Opens any patient, including another doctor's, but only if the whole address is known. */
     AlertDialog askAddress() {
-        return AddressDialog.show(requireContext(), this::openPatient);
+        return AddressDialog.show(requireActivity(), this::openPatient);
     }
 }

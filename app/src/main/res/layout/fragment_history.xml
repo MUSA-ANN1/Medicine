@@ -73,7 +73,10 @@
 
                 </androidx.cardview.widget.CardView>
 
+                <!-- Hidden until it does something. -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/filter_card"
+                    android:visibility="gone"
                     app:cardCornerRadius="12dp"
                     android:layout_weight="1"
                     android:layout_marginEnd="7dp"

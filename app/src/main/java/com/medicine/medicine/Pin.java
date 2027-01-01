@@ -31,6 +31,7 @@ final class Pin {
                 .setTitle("PIN: " + pin)
                 .setMessage("Salgy: " + address + "\n\nHassa salgysyny we PIN-ini ýazyp alsyn. "
                         + "PIN täzeden görkezilmeýär; unudylsa, täzesi alynýar.")
+                .setView(Qr.view(context, address))
                 .setPositiveButton("Ýazyldy", null)
                 .setCancelable(false)
                 .show();

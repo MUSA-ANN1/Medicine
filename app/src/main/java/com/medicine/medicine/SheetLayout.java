@@ -40,6 +40,8 @@ public class SheetLayout extends FrameLayout {
     /** The part that scrolls, tagged "sheet_scroll". */
     private View scroll;
     private boolean inScroll;
+    /** False if the content scrolls first, and only the rest of the pull moves the sheet. */
+    private boolean wholePull;
     private SpringAnimation spring;
     private VelocityTracker velocity;
     private Listener listener;
@@ -127,6 +129,7 @@ public class SheetLayout extends FrameLayout {
                 // Content that is scrolled down scrolls back up first.
                 if (event.getRawY() - downY > slop && !(inScroll && scroll.canScrollVertically(-1))) {
                     startDrag(event);
+                    follow(event);
                     return true;
                 }
                 return false;
@@ -149,14 +152,13 @@ public class SheetLayout extends FrameLayout {
                     startDrag(event);
                 }
                 if (dragging) {
-                    float y = grabbedAt + event.getRawY() - downY;
-                    sheet.setTranslationY(y >= 0 ? y : -resist(-y));
-                    moved();
+                    follow(event);
                 }
                 return true;
             case MotionEvent.ACTION_UP:
                 track(event);
                 if (dragging) {
+                    follow(event);
                     release();
                 } else if (outside && Math.abs(event.getRawY() - downY) <= slop) {
                     performClick();
@@ -186,6 +188,7 @@ public class SheetLayout extends FrameLayout {
         dragging = false;
         inScroll = scroll != null
                 && event.getY() > sheet.getTop() + sheet.getTranslationY() + scroll.getTop();
+        wholePull = !(inScroll && scroll.canScrollVertically(-1));
         outside = event.getY() < sheet.getTop() + sheet.getTranslationY();
         if (velocity != null) {
             velocity.recycle();
@@ -208,8 +211,18 @@ public class SheetLayout extends FrameLayout {
     private void startDrag(MotionEvent event) {
         spring.cancel();
         dragging = true;
-        downY = event.getRawY();
+        // A busy phone can report a quick swipe as one jump, so what the finger has already moved
+        // counts, except for the small distance that tells a pull from a tap.
+        float moved = event.getRawY() - downY;
+        downY = wholePull && Math.abs(moved) > slop
+                ? downY + Math.copySign(slop, moved) : event.getRawY();
         grabbedAt = sheet.getTranslationY();
+    }
+
+    private void follow(MotionEvent event) {
+        float y = grabbedAt + event.getRawY() - downY;
+        sheet.setTranslationY(y >= 0 ? y : -resist(-y));
+        moved();
     }
 
     private void release() {

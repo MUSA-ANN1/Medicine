@@ -9,6 +9,8 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TableLayout;
@@ -44,7 +46,6 @@ public class DermanFragment extends Fragment {
     private static final String ARG_ADDRESS = "address";
     private static final String STATE_ADDRESS = "address";
     private static final int MAX_MEDICINES = 50;
-    private static final int VISIBLE_ROWS = 4;
     private static final int ROW_DP = 40;
     /** Column widths of the table, the same as its heading in fragment_derman.xml. */
     private static final float[] COLUMNS = {1.3f, 0.55f, 1.2f, 1.2f};
@@ -107,7 +108,10 @@ public class DermanFragment extends Fragment {
         TextView kod = view.findViewById(R.id.editText6);
         kod.setText(address);
 
-        EditText name = view.findViewById(R.id.editText3);
+        AutoCompleteTextView name = view.findViewById(R.id.editText3);
+        EditText note = view.findViewById(R.id.medicine_note);
+        view.findViewById(R.id.show_names).setOnClickListener(v -> name.showDropDown());
+        suggestNames(name);
         EditText counter = view.findViewById(R.id.counter);
         counter.setOnFocusChangeListener((v, hasFocus) -> {
             if (counter.getText().toString().isEmpty()) {
@@ -129,7 +133,8 @@ public class DermanFragment extends Fragment {
             } else {
                 name.setText("");
                 counter.setText("1");
-                add(new Line(new Medicine(derman, san)));
+                add(new Line(new Medicine(derman, san, note.getText().toString().trim())));
+                note.setText("");
             }
         });
 
@@ -157,6 +162,15 @@ public class DermanFragment extends Fragment {
             // The save finished while the app was in the background.
             requireView().post(this::openPatient);
         }
+    }
+
+    /** Offers what pharmacies sell; any other name can still be typed. */
+    private void suggestNames(AutoCompleteTextView name) {
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) {
+            return;
+        }
+        PharmacyStore.names().addOnSuccessListener(requireActivity(), names ->
+                name.setAdapter(new ArrayAdapter<>(name.getContext(), R.layout.item_name, names)));
     }
 
     /** The number typed, or 0 if it is not a whole number from 1 to 9999. */
@@ -201,7 +215,7 @@ public class DermanFragment extends Fragment {
             addCell(row, line.offer == null ? unknown : line.offer.pharmacy);
             addCell(row, line.offer == null ? unknown
                     : Product.formatPrice(line.offer.product.priceTenge) + " TMT");
-            row.setOnClickListener(v -> OffersDialog.show(requireActivity(), line.medicine.name,
+            row.setOnClickListener(v -> OffersDialog.show(requireActivity(), line.medicine,
                     () -> {
                         lines.remove(line);
                         if (getView() != null) {
@@ -209,6 +223,9 @@ public class DermanFragment extends Fragment {
                         }
                     }));
             table.addView(row);
+            if (!line.medicine.note.isEmpty()) {
+                table.addView(noteRow(line.medicine.note, i));
+            }
             if (line.offer == null) {
                 complete = false;
             } else {
@@ -218,13 +235,17 @@ public class DermanFragment extends Fragment {
         // "+" means the price of at least one medicine is not known.
         ((TextView) requireView().findViewById(R.id.total_price)).setText("Jemi bahasy: "
                 + (total == 0 ? "" : Product.formatPrice(total) + (complete ? "" : "+") + " TMT"));
+    }
 
-        // Long lists scroll inside the card, so the confirm button stays on the screen.
-        View card = requireView().findViewById(R.id.cardview_derman);
-        card.getLayoutParams().height = lines.size() > VISIBLE_ROWS
-                ? dp(25 + ROW_DP * VISIBLE_ROWS + ROW_DP / 2)
-                : ViewGroup.LayoutParams.WRAP_CONTENT;
-        card.requestLayout();
+    /** Not a TableRow, so it is as wide as the table. */
+    private TextView noteRow(String note, int line) {
+        TextView view = new TextView(requireContext());
+        view.setText(note);
+        view.setTextColor(ContextCompat.getColor(requireContext(), R.color.ink_soft));
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        view.setPadding(dp(12), 0, dp(12), dp(8));
+        view.setBackgroundResource(line % 2 == 0 ? R.color.back_fragment : R.color.box_fragment);
+        return view;
     }
 
     private void addCell(TableRow row, String text) {

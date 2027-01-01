@@ -7,6 +7,7 @@ import java.util.Locale;
 
 /** A medicine in stock at a particular pharmacy. */
 final class Offer {
+    /** Null where only the pharmacy itself is meant. */
     final Product product;
     final String pharmacy;
     final String place;
@@ -17,6 +18,11 @@ final class Offer {
         this.pharmacy = pharmacy;
         this.place = place;
         this.phone = phone;
+    }
+
+    /** Two pharmacies may share a name, but not also the place and phone. */
+    String pharmacyKey() {
+        return pharmacy + "\n" + place + "\n" + phone;
     }
 
     /** What to look pharmacies up by: the first word, so every strength and form is found. */
@@ -42,31 +48,11 @@ final class Offer {
      * matches "Aspirin 500 mg", but "Aspirin 100" does not.
      */
     static Offer cheapest(List<Offer> offers, String medicine, int quantity) {
-        String wanted = medicine.trim().toLowerCase(Locale.ROOT);
         for (Offer offer : inStock(offers)) {
-            String name = offer.product.name.toLowerCase(Locale.ROOT);
-            if (offer.product.quantity >= quantity
-                    && (name.equals(wanted) || name.startsWith(wanted + " "))) {
+            if (offer.product.quantity >= quantity && offer.product.isMedicine(medicine)) {
                 return offer;
             }
         }
         return null;
-    }
-
-    static String describe(List<Offer> offers) {
-        StringBuilder text = new StringBuilder();
-        for (Offer offer : offers) {
-            if (text.length() > 0) {
-                text.append("\n\n");
-            }
-            text.append(offer.product.name).append(" — ")
-                    .append(Product.formatPrice(offer.product.priceTenge)).append(" TMT\n")
-                    .append(offer.pharmacy).append(", ").append(offer.place);
-            if (!offer.phone.isEmpty()) {
-                text.append("\nTel: ").append(offer.phone);
-            }
-            text.append("\nSany: ").append(offer.product.quantity);
-        }
-        return text.toString();
     }
 }

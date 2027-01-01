@@ -1,7 +1,6 @@
 package com.medicine.medicine;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.PersistableBundle;
@@ -323,18 +322,9 @@ public class login extends AppCompatActivity {
     }
 
     void open(Role role) {
-        // This screen stays behind the next one, so Back must not find the password still there.
         ((TextInputEditText) findViewById(R.id.passEditText)).setText("");
-        if (role == Role.DOCTOR) {
-            startActivity(new Intent(login.this, ManActivity.class));
-        } else if (role == Role.PHARMACY) {
-            startActivity(new Intent(login.this, PharmacyActivity.class));
-        } else if (role == Role.USER) {
-            startActivity(new Intent(login.this, UserActivity.class));
-        } else {
-            startActivity(new Intent(login.this,
-                    role == Role.ULTRA ? UltraActivity.class : AdminActivity.class));
-        }
+        Session.save(this, role);
+        Session.open(this, role);
     }
 
     private void message(String text) {

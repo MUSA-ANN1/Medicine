@@ -47,6 +47,10 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.constraintlayout)
     implementation(libs.firebase.database)
+    // Draws a patient's address as a QR code and scans it. Works without internet and without
+    // Google Play services, unlike Google's own scanner, which downloads a part of itself.
+    implementation(libs.zxing.core)
+    implementation(libs.zxing.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

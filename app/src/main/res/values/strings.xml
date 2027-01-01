@@ -1,24 +1,4 @@
 <resources>
     <string name="app_name">eSaglyk</string>
-    <string name="about_us">Biz barada  An APK (Android Package Kit)
-is the standard file format used for
-distributing and installing applications on t
-he Android operating system. Think of it
-like a .exe file on Windows or a .dmg file
-on macOS – it\'s a single package containing
-everything an app needs to run.\
-\
-\
-Here\'s a breakdown of what an APK is, how
-it works, and what\'s inside:\
-\
-\
-Programma döredijisi: Annagulyýew Musa
-Dizaýner: Annagulyýewa Suraý
-Database: Mämmetgeldiýew Ysmaýyl
-Company: TrioWeb\
-\
-\
-\
-Sag bolun!</string>
+    <string name="about_us">eSaglyk kagyz reseptleriň ýerini tutýan programmadyr.\n\nLukman resepti programmada ýazýar. Her hassanyň öz hemişelik salgysy we PIN belgisi bar. Hassa dermanhanada salgysyny we PIN belgisini aýdýar, dermanhana bolsa haýsy dermanlary bermelidigini görýär.\n\nŞeýlelikde resept ýitmeýär we hemişe ýanyňyzda bolýar.\n\nProgramma döredijisi: Annagulyýew Musa\nDizaýner: Annagulyýewa Suraý\nMaglumat bazasy: Mämmetgeldiýew Ysmaýyl\nKompaniýa: TrioWeb\n\nSag boluň!</string>
 </resources>

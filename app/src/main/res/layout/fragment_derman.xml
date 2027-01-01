@@ -22,6 +22,11 @@
             android:importantForAccessibility="no"
             android:background="@drawable/header" />
 
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
         <LinearLayout
             android:layout_margin="15dp"
             android:layout_width="match_parent"
@@ -52,7 +57,7 @@
                     android:layout_height="match_parent"
                     android:orientation="horizontal">
 
-                    <EditText
+                    <AutoCompleteTextView
                         android:layout_weight="1"
                         android:id="@+id/editText3"
                         android:layout_width="match_parent"
@@ -65,11 +70,15 @@
                         android:textColorHint="@color/text_grey"
                         android:fontFamily="@font/lexend_semibold"
                         android:gravity="center|left"
-                        android:inputType="text"
+                        android:completionThreshold="1"
+                        android:inputType="text|textNoSuggestions"
+                        android:maxLength="100"
                         android:textColor="@color/main_blue"
                         android:textSize="20dp" />
 
                     <ImageView
+                        android:id="@+id/show_names"
+                        android:contentDescription="Dermanlaryň sanawy"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_margin="10dp"
@@ -78,6 +87,31 @@
                         app:tint="@color/main_blue" />
 
                 </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_margin="7dp"
+                android:backgroundTint="@color/box_fragment"
+                app:cardCornerRadius="12dp"
+                android:foreground="@drawable/dort">
+
+                <EditText
+                    android:id="@+id/medicine_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="12dp"
+                    android:background="@null"
+                    android:hint="Nähili içmeli? Mysal: günde 3 gezek"
+                    android:textColorHint="@color/text_grey"
+                    android:gravity="center|left"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences"
+                    android:maxLength="200"
+                    android:textColor="@color/main_blue"
+                    android:textSize="16sp" />
 
             </androidx.cardview.widget.CardView>
 
@@ -168,10 +202,6 @@
                 app:cardCornerRadius="12dp"
                 android:foreground="@drawable/dort">
 
-                <ScrollView
-                    android:id="@+id/scroll_derman"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" >
 
                     <TableLayout
                     android:id="@+id/derman_table"
@@ -227,7 +257,6 @@
 
                     </TableLayout>
 
-                </ScrollView>
 
             </androidx.cardview.widget.CardView>
 
@@ -299,6 +328,8 @@
                 android:layout_marginTop="25dp" />
 
         </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
 
 
     </LinearLayout>

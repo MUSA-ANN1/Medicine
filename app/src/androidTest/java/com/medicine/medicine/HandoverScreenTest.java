@@ -1,5 +1,7 @@
 package com.medicine.medicine;
 
+import android.widget.RadioGroup;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -61,6 +63,16 @@ public class HandoverScreenTest {
                 Prescription prescription = prescriptions(1).get(0);
                 AlertDialog dialog = activity.confirm(prescription, prescription.medicines.get(0));
                 assertTrue(dialog.isShowing());
+                dialog.dismiss();
+                assertNull("no stock to choose from", dialog.findViewById(R.id.give_products));
+
+                activity.products = Arrays.asList(new Product("a", "One 500 mg", 100, 7),
+                        new Product("b", "One", 100, 0), new Product("c", "Oneness", 100, 7));
+                dialog = activity.confirm(prescription, prescription.medicines.get(0));
+                RadioGroup choices = dialog.findViewById(R.id.give_products);
+                assertEquals("one that fits, or none", 2, choices.getChildCount());
+                assertEquals("One 500 mg  (7 → 6)",
+                        ((TextView) choices.getChildAt(0)).getText().toString());
                 dialog.dismiss();
 
                 activity.show(Collections.emptyList());

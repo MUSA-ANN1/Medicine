@@ -11,6 +11,7 @@ import com.google.firebase.firestore.Source;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -55,6 +56,10 @@ final class PharmacyStore {
         return db().collection("products").whereEqualTo("pharmacyId", uid());
     }
 
+    static DocumentReference product(String id) {
+        return db().collection("products").document(id);
+    }
+
     static Product toProduct(DocumentSnapshot document) {
         Long price = document.getLong("priceTenge");
         Long quantity = document.getLong("quantity");
@@ -85,6 +90,36 @@ final class PharmacyStore {
             }
             return null;
         });
+    }
+
+    /** Names of medicines that pharmacies sell, for suggestions while a doctor types. */
+    static Task<List<String>> names() {
+        return db().collection("products").orderBy("nameLower").limit(500).get(Source.SERVER)
+                .onSuccessTask(result -> {
+                    Map<String, String> names = new LinkedHashMap<>();
+                    for (DocumentSnapshot document : result) {
+                        String name = document.getString("name");
+                        if (name != null) {
+                            names.put(name.trim().toLowerCase(Locale.ROOT), name.trim());
+                        }
+                    }
+                    return Tasks.forResult(new ArrayList<>(names.values()));
+                });
+    }
+
+    /** Every pharmacy that is open to patients, by name. The offers have no product. */
+    static Task<List<Offer>> all() {
+        return db().collection("pharmacies").orderBy("name").limit(200).get(Source.SERVER)
+                .onSuccessTask(result -> {
+                    List<Offer> pharmacies = new ArrayList<>();
+                    for (DocumentSnapshot pharmacy : result) {
+                        if (!Boolean.TRUE.equals(pharmacy.get("closed"))) {
+                            pharmacies.add(new Offer(null, text(pharmacy, "name"),
+                                    text(pharmacy, "place"), text(pharmacy, "phone")));
+                        }
+                    }
+                    return Tasks.forResult(pharmacies);
+                });
     }
 
     /** Pharmacies that have a medicine in stock, cheapest first. */

@@ -8,16 +8,18 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class ManActivity extends AppCompatActivity {
-    public static Fragment homeFragment = new HomeFragment();
-    public static Fragment addFragment = new AddFragment();
-    public static Fragment bookFragment = new BookFragment();
-    public static Fragment profileFragment = new ProfileFragment();
+    // Not static: they hold the doctor's patients, which the next doctor to log in must not see.
+    private final Fragment homeFragment = new HomeFragment();
+    private final Fragment addFragment = new AddFragment();
+    private final Fragment bookFragment = new BookFragment();
+    private final Fragment profileFragment = new ProfileFragment();
     public static BottomNavigationView bottomNavigationView = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_man);
+        Session.check(this);
 
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         setCurrentFragment(homeFragment);

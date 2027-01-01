@@ -1,6 +1,6 @@
 package com.medicine.medicine;
 
-import android.content.Context;
+import androidx.activity.ComponentActivity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
@@ -23,7 +23,7 @@ final class AddressDialog {
     private AddressDialog() {
     }
 
-    static AlertDialog show(Context context, OnAddress listener) {
+    static AlertDialog show(ComponentActivity context, OnAddress listener) {
         View form = LayoutInflater.from(context).inflate(R.layout.dialog_address, null);
         EditText input = form.findViewById(R.id.input_address);
         AlertDialog dialog =
@@ -33,6 +33,7 @@ final class AddressDialog {
                         .setPositiveButton("Aç", null)
                         .setNegativeButton("Goýbolsun", null)
                         .show();
+        form.findViewById(R.id.scan).setOnClickListener(v -> Qr.scanInto(context, input));
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String address = PatientAddress.normalize(input.getText().toString());
             if (address == null) {
@@ -45,7 +46,7 @@ final class AddressDialog {
         return dialog;
     }
 
-    static AlertDialog showWithPin(Context context, OnAddressAndPin listener) {
+    static AlertDialog showWithPin(ComponentActivity context, OnAddressAndPin listener) {
         View form = LayoutInflater.from(context).inflate(R.layout.dialog_address_pin, null);
         EditText addressInput = form.findViewById(R.id.input_address);
         EditText pinInput = form.findViewById(R.id.input_pin);
@@ -56,6 +57,7 @@ final class AddressDialog {
                         .setPositiveButton("Aç", null)
                         .setNegativeButton("Goýbolsun", null)
                         .show();
+        form.findViewById(R.id.scan).setOnClickListener(v -> Qr.scanInto(context, addressInput));
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String address = PatientAddress.normalize(addressInput.getText().toString());
             String pin = pinInput.getText().toString();

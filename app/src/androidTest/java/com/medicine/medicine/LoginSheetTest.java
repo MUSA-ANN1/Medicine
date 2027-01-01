@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 import android.app.Instrumentation;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
 
 import androidx.lifecycle.Lifecycle;
@@ -50,6 +51,36 @@ public class LoginSheetTest {
             waitUntil("first page is back", () -> page[0].getScaleX() > 0.999f);
             assertEquals(Lifecycle.State.RESUMED, resumed(scenario));
         }
+    }
+
+    /** A busy phone can deliver a quick swipe as a single jump. */
+    @Test
+    public void closesWhenAQuickSwipeArrivesAsOneJump() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            Instrumentation.ActivityMonitor monitor =
+                    instrumentation.addMonitor(login.class.getName(), null, false);
+            scenario.onActivity(activity -> activity.findViewById(R.id.main_doctor).performClick());
+            sheet = (login) monitor.waitForActivityWithTimeout(5000);
+            SheetLayout layout = sheet.findViewById(R.id.main);
+            waitUntil("open", () -> layout.isShown(0.999f));
+            // A sheet that still moves is caught at once; this is about one at rest.
+            SystemClock.sleep(1500);
+            int[] at = new int[2];
+            sheet.findViewById(R.id.textView2).getLocationOnScreen(at);
+            instrumentation.runOnMainSync(() -> {
+                long start = SystemClock.uptimeMillis();
+                touch(layout, start, 0, MotionEvent.ACTION_DOWN, at[1]);
+                touch(layout, start, 200, MotionEvent.ACTION_MOVE, at[1] + 1100);
+                touch(layout, start, 210, MotionEvent.ACTION_UP, at[1] + 1100);
+            });
+            waitUntil("closed", () -> sheet.isFinishing());
+        }
+    }
+
+    private static void touch(View view, long start, int after, int action, float y) {
+        MotionEvent event = MotionEvent.obtain(start, start + after, action, 540, y, 0);
+        view.dispatchTouchEvent(event);
+        event.recycle();
     }
 
     @After

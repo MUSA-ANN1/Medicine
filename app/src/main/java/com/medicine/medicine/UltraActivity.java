@@ -42,6 +42,7 @@ public class UltraActivity extends AppCompatActivity {
         // White status bar icons, because it is dark behind them.
         EdgeToEdge.enable(this, SystemBarStyle.dark(0), SystemBarStyle.light(0, 0x66000000));
         setContentView(R.layout.activity_ultra);
+        Session.check(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, 0, bars.right, bars.bottom);
@@ -57,10 +58,7 @@ public class UltraActivity extends AppCompatActivity {
         findViewById(R.id.ultra_add_pharmacy).setOnClickListener(v -> addAccount(Role.PHARMACY));
         findViewById(R.id.ultra_add_admin).setOnClickListener(v -> addAccount(Role.ADMIN));
         findViewById(R.id.ultra_password).setOnClickListener(v -> Passwords.change(this));
-        findViewById(R.id.ultra_sign_out).setOnClickListener(v -> {
-            FirebaseAuth.getInstance().signOut();
-            finish();
-        });
+        findViewById(R.id.ultra_sign_out).setOnClickListener(v -> Session.signOut(this));
     }
 
     @Override

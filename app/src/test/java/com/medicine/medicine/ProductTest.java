@@ -49,4 +49,15 @@ public class ProductTest {
         assertTrue(product.matches(" CETA "));
         assertFalse(product.matches("aspirin"));
     }
+
+    @Test
+    public void knowsWhichMedicineItIsAndWhatIsLeft() {
+        Product product = new Product("p", "Aspirin 500 mg", 100, 5);
+        assertTrue(product.isMedicine("aspirin"));
+        assertTrue(product.isMedicine("Aspirin 500 mg"));
+        assertFalse(product.isMedicine("Aspirin 100"));
+        assertFalse(product.isMedicine("Asp"));
+        assertEquals(3, product.quantityAfter(2));
+        assertEquals(0, product.quantityAfter(9));
+    }
 }

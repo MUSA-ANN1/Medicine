@@ -13,17 +13,32 @@ import java.util.Map;
 
 /** Medicines prescribed together. */
 final class Prescription {
+    static final String CANCELLED = "cancelled";
+
     final String id;
     final Date createdAt;
     final List<Medicine> medicines;
     /** Positions already handed over. Missing for what was given before PINs were added. */
     final List<Integer> givenItems;
+    final String doctorId;
+    /** Empty for prescriptions from before names were saved. */
+    final String doctorName;
+    /** The doctor took it back, so nothing on it may be given. */
+    final boolean cancelled;
 
     Prescription(String id, Date createdAt, List<Medicine> medicines) {
         this(id, createdAt, medicines, Collections.emptyList());
     }
 
     Prescription(String id, Date createdAt, List<Medicine> medicines, List<Integer> givenItems) {
+        this(id, createdAt, medicines, givenItems, "", "", false);
+    }
+
+    Prescription(String id, Date createdAt, List<Medicine> medicines, List<Integer> givenItems,
+                 String doctorId, String doctorName, boolean cancelled) {
+        this.doctorId = doctorId;
+        this.doctorName = doctorName;
+        this.cancelled = cancelled;
         this.givenItems = givenItems;
         this.id = id;
         this.createdAt = createdAt;
@@ -34,9 +49,16 @@ final class Prescription {
         List<Prescription> prescriptions = new ArrayList<>();
         for (DocumentSnapshot document : result) {
             prescriptions.add(new Prescription(document.getId(), document.getDate("createdAt"),
-                    Medicine.fromItems(document.get("items")), givenItems(document)));
+                    Medicine.fromItems(document.get("items")), givenItems(document),
+                    text(document, "doctorId"), text(document, "doctorName"),
+                    CANCELLED.equals(document.get("status"))));
         }
         return prescriptions;
+    }
+
+    private static String text(DocumentSnapshot document, String field) {
+        Object value = document.get(field);
+        return value instanceof String ? (String) value : "";
     }
 
     static List<Integer> givenItems(DocumentSnapshot document) {
@@ -65,12 +87,34 @@ final class Prescription {
 
     /** True if at least one medicine has not been handed over yet. */
     boolean isWaiting(Map<String, Given> given) {
+        if (cancelled) {
+            return false;
+        }
         for (Medicine medicine : medicines) {
             if (!given.containsKey(givenId(medicine))) {
                 return true;
             }
         }
         return false;
+    }
+
+    /** Only its own doctor, and only while no pharmacy has given anything from it. */
+    boolean canCancel(String uid, Map<String, Given> given) {
+        if (cancelled || !doctorId.equals(uid) || !givenItems.isEmpty()) {
+            return false;
+        }
+        for (Medicine medicine : medicines) {
+            if (given.containsKey(givenId(medicine))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** For example "23.12.2026  14:05  •  Lukman: Name  •  Ýatyryldy". */
+    String heading() {
+        return date() + (doctorName.isEmpty() ? "" : "  •  Lukman: " + doctorName)
+                + (cancelled ? "  •  Ýatyryldy" : "");
     }
 
     String date() {

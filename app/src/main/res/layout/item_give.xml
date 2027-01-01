@@ -23,6 +23,14 @@
             android:textSize="17sp" />
 
         <TextView
+            android:id="@+id/give_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ink_soft"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/give_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

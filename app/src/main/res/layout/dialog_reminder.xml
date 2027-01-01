@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="12dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Günde näçe gezek?"
+        android:textColor="@color/main_blue"
+        android:textSize="15sp" />
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/reminder_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleSelection="true" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Wagty (üýtgetmek üçin basyň)"
+        android:textColor="@color/main_blue"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:id="@+id/reminder_times"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:labelFor="@+id/reminder_days"
+        android:text="Näçe gün?"
+        android:textColor="@color/main_blue"
+        android:textSize="15sp" />
+
+    <EditText
+        android:id="@+id/reminder_days"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/main_blue"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        android:maxLength="3"
+        android:minHeight="48dp"
+        android:text="7"
+        android:textColor="@color/black"
+        android:textSize="17sp" />
+</LinearLayout>

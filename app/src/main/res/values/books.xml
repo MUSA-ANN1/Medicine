@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- General advice only; must not name doses or replace a doctor. -->
+<resources>
+    <string-array name="book_titles">
+        <item>eSaglyk nähili işleýär?</item>
+        <item>Salgy we PIN näme?</item>
+        <item>Dermany dogry içmek</item>
+        <item>Antibiotikler barada</item>
+        <item>Dermany saklamak</item>
+        <item>Çagalar we derman</item>
+        <item>Derman we allergiýa</item>
+        <item>Haçan lukmana ýüz tutmaly?</item>
+    </string-array>
+
+    <string-array name="book_texts">
+        <item>Lukman sizi hasaba alýar we resepti programma ýazýar. Size hemişelik salgy we PIN belgisi berilýär.\n\nDermanhanada salgyňyzy aýdyň ýa-da QR kodyňyzy görkeziň we PIN belgiňizi aýdyň. Dermanhana size haýsy dermanlary bermelidigini görýär.\n\nÖz hasabyňyzy açsaňyz, dermanlaryňyzy, olaryň bahalaryny we öňki reseptleriňizi telefonyňyzda görüp bilersiňiz.</item>
+        <item>Salgy siziň resept belgiňizdir. Ol hiç haçan üýtgemeýär we onda adyňyz ýa-da doglan günüňiz ýazylmaýar.\n\nPIN belgisi salgyňyzy goraýar. Ony diňe dermanhanada derman alanyňyzda aýdyň.\n\nPIN belgiňizi unutsaňyz ýa-da başga biri bilen bolsa, sahypaňyzda «Täze PIN» düwmesine basyň. Köne PIN şol bada işlemegini bes edýär.</item>
+        <item>Dermany lukmanyň aýdan mukdarynda we wagtynda içiň. Özüňizi gowy duýsaňyz hem, lukman bilen maslahatlaşman dermany kesmäň.\n\nDermany içmegi unutsaňyz, indiki gezek iki esse köp içmäň. Näme etmelidigini lukmandan ýa-da dermanhanaçydan soraň.\n\nIçýän ähli dermanlaryňyzy lukmana aýdyň, sebäbi käbir dermanlary bilelikde içmek bolmaýar. «Ýatlatma goýmak» düwmesi derman wagtyny ýadyňyza salar.</item>
+        <item>Antibiotikler diňe bakteriýalara garşy kömek edýär. Dümew ýaly wirus kesellerinde olar peýda bermeýär.\n\nAntibiotigi diňe lukman ýazan ýagdaýynda içiň we lukmanyň aýdan möhletini doly tamamlaň.\n\nGalan antibiotigi soňra içmek üçin saklamaň we başga adama bermäň.</item>
+        <item>Dermanlary gury, salkyn we gün şöhlesi düşmeýän ýerde saklaň. Käbir dermanlar sowadyjyda saklanýar, bu gutusynda ýazylýar.\n\nDermany öz gutusynda saklaň we ýaramlylyk möhletini barlaň. Möhleti geçen dermany içmäň.\n\nDermanlary çagalaryň eli ýetmeýän ýerde goýuň.</item>
+        <item>Çaga ulular üçin niýetlenen dermany lukmana sorman bermäň. Çaganyň dozasy köplenç onuň agramyna bagly bolýar.\n\nSuwuk dermany aş çemçesi bilen däl-de, dermanyň öz ölçeg gaby bilen ölçäň.\n\nÇaga dermany ýalňyş içen bolsa, garaşman lukmana ýüz tutuň we dermanyň gutusyny ýanyňyz bilen alyň.</item>
+        <item>Haýsydyr bir dermana allergiýaňyz bar bolsa, muny her gezek lukmana aýdyň.\n\nTäze dermandan soň deride örgün, gijilewük ýa-da çişme peýda bolsa, dermany kesiň we lukman bilen habarlaşyň.\n\nÝüz ýa-da bokurdak çişse ýa-da dem almak kynlaşsa, derrew tiz kömegi çagyryň.</item>
+        <item>Dermandan soň ýagdaýyňyz erbetleşse ýa-da birnäçe günde gowulaşmasa, lukmana ýüz tutuň.\n\nGöwreli bolsaňyz ýa-da çaga emdirýän bolsaňyz, islendik dermandan öň lukman bilen maslahatlaşyň.\n\nDöşde güýçli agyry, huşdan gitmek, dem alyp bilmezlik ýa-da köp gan akma bolsa, garaşman tiz kömegi çagyryň.</item>
+    </string-array>
+</resources>

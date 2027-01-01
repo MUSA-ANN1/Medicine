@@ -37,6 +37,7 @@ public class AdminActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_admin);
+        Session.check(this);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
@@ -45,10 +46,7 @@ public class AdminActivity extends AppCompatActivity {
         findViewById(R.id.admin_unlink).setOnClickListener(v ->
                 AddressDialog.show(this, this::confirmUnlink));
         findViewById(R.id.admin_password).setOnClickListener(v -> Passwords.change(this));
-        findViewById(R.id.admin_sign_out).setOnClickListener(v -> {
-            FirebaseAuth.getInstance().signOut();
-            finish();
-        });
+        findViewById(R.id.admin_sign_out).setOnClickListener(v -> Session.signOut(this));
     }
 
     @Override

@@ -1,5 +1,11 @@
 package com.medicine.medicine;
 
+import java.util.ArrayList;
+import com.google.firebase.firestore.DocumentSnapshot;
+import androidx.core.content.ContextCompat;
+import android.widget.RadioGroup;
+import android.widget.RadioButton;
+import android.content.res.ColorStateList;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -41,6 +47,8 @@ public class HandoverActivity extends AppCompatActivity {
     /** Null until loaded; nothing can be given before that. */
     private List<Prescription> prescriptions;
     private boolean patientFound;
+    /** The pharmacy's own stock, from which a given medicine is taken. */
+    List<Product> products = new ArrayList<>();
     private String address;
 
     static Intent intent(Context context, String address) {
@@ -86,6 +94,17 @@ public class HandoverActivity extends AppCompatActivity {
                         showMessage("Salgyny barlaň");
                     }
                 });
+        PharmacyStore.products().addSnapshotListener(this, (result, error) -> {
+            if (error != null) {
+                // Medicines can still be given; only the stock is not offered.
+                Log.w(TAG, "Could not load the stock", error);
+            } else if (result != null) {
+                products = new ArrayList<>();
+                for (DocumentSnapshot product : result) {
+                    products.add(PharmacyStore.toProduct(product));
+                }
+            }
+        });
         PrescriptionStore.activePrescriptions(address).addSnapshotListener(this,
                 MetadataChanges.INCLUDE,
                 (result, error) -> {
@@ -128,11 +147,14 @@ public class HandoverActivity extends AppCompatActivity {
 
     private void addPrescription(Prescription prescription) {
         View card = getLayoutInflater().inflate(R.layout.item_prescription, list(), false);
-        ((TextView) card.findViewById(R.id.prescription_date)).setText(prescription.date());
+        ((TextView) card.findViewById(R.id.prescription_date)).setText(prescription.heading());
         LinearLayout rows = card.findViewById(R.id.prescription_medicines);
         for (Medicine medicine : prescription.medicines) {
             View row = getLayoutInflater().inflate(R.layout.item_give, rows, false);
             ((TextView) row.findViewById(R.id.give_name)).setText(medicine.label());
+            TextView note = row.findViewById(R.id.give_note);
+            note.setText(medicine.note);
+            note.setVisibility(medicine.note.isEmpty() ? View.GONE : View.VISIBLE);
             TextView status = row.findViewById(R.id.give_status);
             TextView button = row.findViewById(R.id.give_button);
             String id = prescription.givenId(medicine);
@@ -154,21 +176,62 @@ public class HandoverActivity extends AppCompatActivity {
     }
 
     AlertDialog confirm(Prescription prescription, Medicine medicine) {
-        return new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Medicine_Dialog)
-                .setTitle(medicine.label())
-                .setMessage("Derman hassa berildimi? Muny soň yzyna alyp bolmaýar.")
-                .setPositiveButton("Berildi", (dialog, which) -> give(prescription, medicine))
-                .setNegativeButton("Goýbolsun", null)
-                .show();
+        MaterialAlertDialogBuilder builder =
+                new MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Medicine_Dialog)
+                        .setTitle(medicine.label())
+                        .setMessage("Derman hassa berildimi? Muny soň yzyna alyp bolmaýar.")
+                        .setNegativeButton("Goýbolsun", null);
+        List<Product> matching = matching(medicine);
+        if (matching.isEmpty()) {
+            return builder.setPositiveButton("Berildi",
+                    (dialog, which) -> give(prescription, medicine, null)).show();
+        }
+        View form = getLayoutInflater().inflate(R.layout.dialog_give, null);
+        RadioGroup choices = form.findViewById(R.id.give_products);
+        for (Product product : matching) {
+            addChoice(choices, product.name + "  (" + product.quantity + " → "
+                    + product.quantityAfter(medicine.quantity) + ")");
+        }
+        addChoice(choices, "Ätiýaçdan aýyrma");
+        choices.check(choices.getChildAt(0).getId());
+        return builder.setView(form).setPositiveButton("Berildi", (dialog, which) -> {
+            int chosen = choices.indexOfChild(
+                    choices.findViewById(choices.getCheckedRadioButtonId()));
+            give(prescription, medicine,
+                    chosen < matching.size() ? matching.get(chosen).id : null);
+        }).show();
     }
 
-    private void give(Prescription prescription, Medicine medicine) {
+    private void addChoice(RadioGroup choices, String text) {
+        RadioButton choice = new RadioButton(this);
+        choice.setId(View.generateViewId());
+        choice.setText(text);
+        choice.setTextColor(ContextCompat.getColor(this, R.color.ink));
+        choice.setButtonTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(this, R.color.main_blue)));
+        choice.setTextSize(16);
+        choice.setMinHeight((int) Motion.dp(choices, 48));
+        choices.addView(choice);
+    }
+
+    /** The pharmacy's own products that are this medicine, with enough in stock. */
+    private List<Product> matching(Medicine medicine) {
+        List<Product> matching = new ArrayList<>();
+        for (Product product : products) {
+            if (product.quantity >= medicine.quantity && product.isMedicine(medicine.name)) {
+                matching.add(product);
+            }
+        }
+        return matching;
+    }
+
+    private void give(Prescription prescription, Medicine medicine, String productId) {
         String id = prescription.givenId(medicine);
         if (!saving.add(id)) {
             return;
         }
         show(prescriptions);
-        PrescriptionStore.give(address, prescription.id, medicine.index)
+        PrescriptionStore.give(address, prescription.id, medicine, productId)
                 .addOnCompleteListener(this, task -> {
                     saving.remove(id);
                     report(task);

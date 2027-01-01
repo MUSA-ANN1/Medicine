@@ -11,10 +11,12 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.google.firebase.firestore.MetadataChanges;
 
@@ -73,6 +75,10 @@ public class PatientFragment extends Fragment {
                         .addToBackStack(null)
                         .commit());
         view.findViewById(R.id.patient_new_pin).setOnClickListener(v -> confirmNewPin());
+        view.findViewById(R.id.patient_qr).setOnClickListener(v ->
+                Qr.show(requireContext(), address()));
+        view.findViewById(R.id.patient_compare).setOnClickListener(v ->
+                OffersDialog.compare(requireActivity(), waiting()));
         view.findViewById(R.id.patient_new_pin).setEnabled(false);
         return view;
     }
@@ -84,6 +90,30 @@ public class PatientFragment extends Fragment {
                 .setPositiveButton("Döret", (dialog, which) -> newPin())
                 .setNegativeButton("Goýbolsun", null)
                 .show();
+    }
+
+    AlertDialog confirmCancel(Prescription prescription) {
+        return new MaterialAlertDialogBuilder(requireContext(), R.style.ThemeOverlay_Medicine_Dialog)
+                .setTitle("Resepti ýatyrmak")
+                .setMessage("Dermanhanalar bu resept boýunça derman berip bilmez. "
+                        + "Muny yzyna alyp bolmaýar.")
+                .setPositiveButton("Ýatyr", (dialog, which) -> cancel(prescription))
+                .setNegativeButton("Goýbolsun", null)
+                .show();
+    }
+
+    private void cancel(Prescription prescription) {
+        PrescriptionStore.cancel(address(), prescription.id).addOnCompleteListener(task -> {
+            if (!task.isSuccessful()) {
+                Log.w("PatientFragment", "Could not cancel", task.getException());
+            }
+            if (getContext() != null) {
+                Toast.makeText(requireContext(), task.isSuccessful() ? "Resept ýatyryldy"
+                        : PrescriptionStore.isDenied(task.getException())
+                        ? "Bolmady: derman eýýäm berlen bolmagy mümkin."
+                        : "Ýatda saklanmady, täzeden synanyşyň!", Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     private void newPin() {
@@ -201,6 +231,8 @@ public class PatientFragment extends Fragment {
         if (prescriptions == null) {
             return;
         }
+        requireView().findViewById(R.id.patient_compare).setVisibility(
+                waiting().isEmpty() ? View.GONE : View.VISIBLE);
         if (prescriptions.isEmpty()) {
             showMessage("Entek derman ýazylmady");
             return;
@@ -216,6 +248,20 @@ public class PatientFragment extends Fragment {
         addSection("Almaly dermanlar", true);
         addSection("Taryh", false);
         Motion.riseOnce(history());
+    }
+
+    /** Every medicine that no pharmacy has given yet. */
+    private List<Medicine> waiting() {
+        List<Medicine> waiting = new ArrayList<>();
+        for (Prescription prescription : prescriptions) {
+            for (Medicine medicine : prescription.medicines) {
+                if (!prescription.cancelled
+                        && !given.containsKey(prescription.givenId(medicine))) {
+                    waiting.add(medicine);
+                }
+            }
+        }
+        return waiting;
     }
 
     private void addSection(String title, boolean waiting) {
@@ -236,7 +282,7 @@ public class PatientFragment extends Fragment {
 
     private void addPrescription(Prescription prescription) {
         View card = getLayoutInflater().inflate(R.layout.item_prescription, history(), false);
-        ((TextView) card.findViewById(R.id.prescription_date)).setText(prescription.date());
+        ((TextView) card.findViewById(R.id.prescription_date)).setText(prescription.heading());
         LinearLayout rows = card.findViewById(R.id.prescription_medicines);
         for (Medicine medicine : prescription.medicines) {
             View row = getLayoutInflater().inflate(R.layout.item_medicine, rows, false);
@@ -247,10 +293,22 @@ public class PatientFragment extends Fragment {
                 status.setText(record.describe());
                 status.setVisibility(View.VISIBLE);
             }
-            row.setOnClickListener(v ->
-                    OffersDialog.show(requireActivity(), medicine.name, null));
+            TextView note = row.findViewById(R.id.medicine_note_text);
+            note.setText(medicine.note);
+            note.setVisibility(medicine.note.isEmpty() ? View.GONE : View.VISIBLE);
+            row.setOnClickListener(v -> OffersDialog.show(requireActivity(), medicine, null));
+            // Reminders are for the person who takes the medicine, on their own phone.
+            View remind = row.findViewById(R.id.medicine_remind);
+            remind.setVisibility(isOwn() && !prescription.cancelled ? View.VISIBLE : View.GONE);
+            remind.setOnClickListener(v -> ReminderDialog.show(requireActivity(), medicine));
             rows.addView(row);
         }
+        View cancel = card.findViewById(R.id.prescription_cancel);
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        cancel.setVisibility(!isOwn() && user != null && prescription.canCancel(user.getUid(), given)
+                ? View.VISIBLE : View.GONE);
+        cancel.setOnClickListener(v -> confirmCancel(prescription));
+        card.setAlpha(prescription.cancelled ? 0.6f : 1);
         history().addView(card);
     }
 }

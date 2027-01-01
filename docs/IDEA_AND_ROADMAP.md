@@ -1,6 +1,6 @@
 # Medicine App: Idea and Roadmap
 
-Status: **started.** The new patient address is generated in the app (Phase 1). Doctor sign-in and saving to Firestore are written but need the console setup in section 8 and a real test.
+Status: **complete for the competition** (December 2026). All five roles work with the live database.
 
 This is a competition project. The owner has confirmed they have permission to store health data (December 2026).
 
@@ -41,10 +41,16 @@ Chosen methods:
 - **Adding a doctor:** the doctor signs up in the app and an admin approves them, which makes that admin the only one who can remove them. If an admin is removed, their doctors keep working and any admin can manage them. Removing a doctor takes away their access. The ultra admin can only be set in the Firebase console, by account ID rather than email, because emails are not verified. Emails are not verified, so the admin must check who a person is before approving them.
 - **Analytics:** counted from `stats/{type}/events`, which say who did something and when but not to which patient, so admins cannot read patient data. Counting started with step 5; earlier patients and prescriptions are not included.
 - **Linking a patient's account:** the user enters their address, PIN and birth date once. The server checks all three, and the first account to link an address keeps it; only an admin can unlink it.
-- **Handing over medicine:** each medicine is given in full, once, by one pharmacy. The record can't be changed or undone from the app. When the last medicine is given, the prescription's `status` becomes `done`. Giving a medicine does not lower the pharmacy's stock yet.
+- **Handing over medicine:** each medicine is given in full, once, by one pharmacy. The record can't be changed or undone from the app. When the last medicine is given, the prescription's `status` becomes `done`. The pharmacy picks which of its products it came from, and the stock goes down in the same step; it can also give without touching the stock.
 - **PIN:** six random digits, shown once to the doctor when the patient is registered. Nobody can read it afterwards. "Täze PIN" on the patient's page (doctor or patient) replaces it. Patients registered before PINs existed need one before a pharmacy can open them.
 - **Attempt limit:** the server saves and counts each guess before it can be used. After five, the next is refused for an hour. Pharmacies are counted separately; all accounts trying to link share one count per address, so someone who knows an address can block linking for a while, but not reach any data.
 - **What a pharmacy sees:** only the name and unfinished prescriptions, for one hour after entering the PIN. The rules refuse the birth date, place and finished prescriptions.
+- **Staying logged in:** Firebase keeps the login on the phone (never the password), and `Session.java` remembers which role was used. The app then opens that role's screen. On every start the account is checked, and it is logged out if it was closed or lost the role. Nothing is backed up to another phone.
+- **Instructions:** each medicine can have a note on how to take it, which the patient and pharmacy see. The prescription also carries the doctor's approved name.
+- **Cancelling:** a doctor can take back their own prescription until a pharmacy has given something from it. It stays in the history as "Ýatyryldy".
+- **QR code:** holds only the address, never the PIN, so a photo of it does not open anything. Scanning works without internet.
+- **Comparing pharmacies:** for everything still needed, pharmacies with the most of the medicines come first, then the cheapest.
+- **Reminders:** kept only on the patient's phone and removed when they log out. The phone may show them some minutes late to save power.
 - **Passwords:** everyone can change their own (the old one is asked for) or get a reset email from the login screen. The email only arrives if the account uses a real address.
 - **Patient history:** any approved doctor can open it, but only by typing the address.
 
@@ -115,37 +121,37 @@ Notes: Firestore (not the old Realtime Database) fits this data better. Patient-
 ### Phase 0: Foundation (1-2 weeks)
 - [x] Decide address format: option A, `MD-XXXX-XXXX-C` (spec in `PatientAddress.java`)
 - [x] Decide backend: Firebase (Auth + Firestore)
-- [ ] Draw the data model: Patient, Doctor, Pharmacy, Prescription, PrescriptionItem, Medicine, PriceListing
-- [ ] Screen list per role, based on existing UI
+- [x] Draw the data model: Patient, Doctor, Pharmacy, Prescription, PrescriptionItem, Medicine, PriceListing
+- [x] Screen list per role, based on existing UI
 
 ### Phase 1: Accounts and patient address (2-3 weeks)
-- [ ] Sign-in for the three roles (the existing `login.java` is the start)
-- [ ] Doctor registers a patient; server generates the address with check character
+- [x] Sign-in for the three roles (the existing `login.java` is the start)
+- [x] Doctor registers a patient; server generates the address with check character
 - [x] Replace `id()` in `DermanFragment` with the new generator; add unit tests (uniqueness, check character, bad input)
-- [x] Have the server confirm uniqueness when the patient is saved (`PrescriptionStore.java`; not yet tested against the live database)
-- [ ] Patient login with address plus PIN
+- [x] Have the server confirm uniqueness when the patient is saved (`PrescriptionStore.java`)
+- [x] Patient login with address plus PIN
 
 ### Phase 2: Prescriptions, the core (3-4 weeks)
-- [ ] Doctor creates a prescription: medicines, dose, duration, notes
-- [ ] Medicine catalog (searchable list)
-- [ ] Patient sees active and past prescriptions (existing `HistoryFragment` fits here)
-- [ ] Prescription status: active, dispensed, expired
+- [x] Doctor creates a prescription: medicines, dose, duration, notes
+- [x] Medicine catalog (searchable list)
+- [x] Patient sees active and past prescriptions (existing `HistoryFragment` fits here)
+- [x] Prescription status: active, done, cancelled (prescriptions do not expire)
 
 ### Phase 3: Pharmacy side (2-3 weeks)
 - [x] Pharmacy looks up a prescription by address plus PIN
 - [x] Mark items dispensed (prevents reuse of the same prescription)
 - [x] Pharmacy manages its medicine prices and stock
-- [ ] QR code for the patient
+- [x] QR code for the patient
 
 ### Phase 4: Optional patient features (2-3 weeks)
-- [ ] Compare pharmacy prices for the patient's medicines
-- [ ] Pharmacy list with map and distance
-- [ ] Reminders (when to take medicine, when a prescription expires)
-- [ ] Opt-in switch: patients who don't want to browse can ignore all of this
+- [x] Compare pharmacy prices for the patient's medicines
+- [x] Pharmacy list with call and map buttons (no distance, which would need the patient's location)
+- [x] Reminders to take a medicine
+- [x] Opt-in switch: patients who don't want to browse can ignore all of this
 
 ### Phase 5: Security hardening and release (2-4 weeks)
-- [ ] Security rules and role permissions reviewed
-- [ ] Audit log
+- [x] Security rules and role permissions reviewed
+- [x] Records of who handed over what and when (`given`); who opened a patient is not logged for doctors
 - [x] Lockout after failed attempts (`tries` in `firestore.rules`)
 - [ ] Testing with fake data and real users (a doctor, a pharmacist, a patient)
 - [x] Permission to store health data (confirmed by the owner)
@@ -177,3 +183,11 @@ To set the owner: copy the account's User UID from **Authentication > Users**, t
 
 Data: `pharmacies/{uid}` holds a pharmacy's name, place and phone; `products/{id}` holds its medicines (price in teňňe, 1 TMT = 100). `patients/{address}` holds the personal details; `patients/{address}/prescriptions/{id}` holds the medicines and status; `patients/{address}/given/{prescriptionId_position}` records which pharmacy handed over a medicine and when; `links/{address}` holds the ID of the patient's own account; `pins/{address}` holds the PIN, `cards/{address}` the name for pharmacies, `tries/{address}/by/{who}` the counted guesses and `access/{address}/pharmacies/{uid}` when a pharmacy entered the right PIN; `requests/{uid}` holds doctors waiting for approval. Prescriptions sit inside the patient so that nobody can list them without knowing the address.
 Note: anyone can still create an account through Firebase's public API, but an account without a `roles` document can only see pharmacies and products, and a patient it is linked to.
+
+## 9. Testing
+
+- `sh ./gradlew testDebugUnitTest`: the logic, without a phone.
+- `python3 tools/rules_test.py`: every security rule, against Google's local emulator.
+- `python3 tools/local_firebase.py` in one window and `FullFlowTest` on an Android emulator: doctor, patient and pharmacy with real logins, on this computer only.
+
+Not built, on purpose: other languages, deleting an account in the app (medical records should not vanish with a tap), and prescriptions that expire.

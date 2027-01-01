@@ -22,6 +22,9 @@ public class ProfileFragment extends Fragment {
         v.findViewById(R.id.change_password).setOnClickListener(
                 view -> Passwords.change(requireActivity()));
 
+        v.findViewById(R.id.sign_out).setOnClickListener(
+                view -> Session.signOut(requireActivity()));
+
         LinearLayout l_about = v.findViewById(R.id.about_us);
 
         l_about.setOnClickListener(new View.OnClickListener() {

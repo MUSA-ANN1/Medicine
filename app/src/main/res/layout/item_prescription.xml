@@ -27,5 +27,17 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/prescription_cancel"
+            style="@style/Widget.Medicine.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="8dp"
+            android:text="Resepti ýatyrmak"
+            android:textColor="@color/main_red"
+            android:textSize="14sp"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

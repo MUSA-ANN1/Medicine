@@ -3,6 +3,7 @@ package com.medicine.medicine;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertTrue;
 
 import android.view.View;
@@ -107,6 +108,40 @@ public class DoctorScreenTest {
                 assertEquals("Jemi bahasy: 31+ TMT", text(form, R.id.total_price));
             });
         }
+    }
+
+    @Test
+    public void profileSignsOutAndShowsNoButtonsThatDoNothing() {
+        try (ActivityScenario<ManActivity> scenario = ActivityScenario.launch(ManActivity.class)) {
+            scenario.onActivity(activity -> {
+                FragmentManager manager = activity.getSupportFragmentManager();
+                manager.executePendingTransactions();
+                Fragment home = current(manager);
+                assertEquals(View.GONE, home.requireView().findViewById(R.id.filter_card).getVisibility());
+                ProfileFragment profile = new ProfileFragment();
+                manager.beginTransaction().replace(R.id.flFragment, profile).commitNow();
+                View page = profile.requireView();
+                assertEquals(View.GONE, page.findViewById(R.id.language_card).getVisibility());
+                assertEquals(View.GONE, page.findViewById(R.id.delete_account_card).getVisibility());
+                page.findViewById(R.id.sign_out).performClick();
+                assertTrue(activity.isFinishing());
+            });
+        }
+    }
+
+    @Test
+    public void nextDoctorGetsAFreshPatientList() {
+        Fragment[] homes = new Fragment[2];
+        for (int i = 0; i < 2; i++) {
+            int visit = i;
+            try (ActivityScenario<ManActivity> scenario = ActivityScenario.launch(ManActivity.class)) {
+                scenario.onActivity(activity -> {
+                    activity.getSupportFragmentManager().executePendingTransactions();
+                    homes[visit] = current(activity.getSupportFragmentManager());
+                });
+            }
+        }
+        assertNotSame(homes[0], homes[1]);
     }
 
     private static Fragment current(FragmentManager manager) {

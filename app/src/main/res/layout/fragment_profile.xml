@@ -98,7 +98,10 @@
 
             </androidx.cardview.widget.CardView>
 
+            <!-- Hidden until it does something. -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/language_card"
+                android:visibility="gone"
                 app:cardCornerRadius="12dp"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -263,6 +266,7 @@
                 android:foreground="@drawable/dort_r">
 
                 <LinearLayout
+                    android:id="@+id/sign_out"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_margin="5dp"
@@ -291,7 +295,10 @@
 
             </androidx.cardview.widget.CardView>
 
+            <!-- Hidden until it does something. -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/delete_account_card"
+                android:visibility="gone"
                 app:cardCornerRadius="12dp"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"

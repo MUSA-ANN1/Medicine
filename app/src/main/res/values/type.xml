@@ -2,6 +2,9 @@
 <!-- One font for the whole app: Lexend SemiBold (SIL Open Font License 1.1). -->
 <resources>
     <style name="Base.Theme.Medicine.Type">
+        <!-- Selected buttons and the like; the default is purple. -->
+        <item name="colorSecondaryContainer">@color/tint_blue</item>
+        <item name="colorOnSecondaryContainer">@color/main_blue</item>
         <item name="fontFamily">@font/lexend_semibold</item>
         <item name="android:fontFamily">@font/lexend_semibold</item>
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.Medicine.DisplayLarge</item>

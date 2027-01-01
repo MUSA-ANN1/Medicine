@@ -46,12 +46,6 @@ public class OfferTest {
     }
 
     @Test
-    public void describesPharmacyAndHidesMissingPhone() {
-        assertEquals("Aspirin — 3 TMT\nA, Place\nSany: 2",
-                Offer.describe(Collections.singletonList(offer("Aspirin", 300, 2, "A"))));
-    }
-
-    @Test
     public void readsPrescriptionItemsAndSkipsBrokenOnes() {
         Map<String, Object> good = new HashMap<>();
         good.put("name", "Aspirin");
